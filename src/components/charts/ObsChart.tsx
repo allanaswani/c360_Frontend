@@ -97,11 +97,11 @@ export function ObsChart({
             />
           ))}
           {series.map((ser) => area ? (
-            <Area key={ser.key} type="monotone" dataKey={ser.key} stroke={ser.color} strokeWidth={1.8}
+            <Area key={ser.key} type="linear" dataKey={ser.key} stroke={ser.color} strokeWidth={1.8}
                   fill={`url(#obsg-${ser.key})`} isAnimationActive={false} dot={false}
                   connectNulls={false} />
           ) : (
-            <Line key={ser.key} type="monotone" dataKey={ser.key} stroke={ser.color} strokeWidth={1.8}
+            <Line key={ser.key} type="linear" dataKey={ser.key} stroke={ser.color} strokeWidth={1.8}
                   dot={false} isAnimationActive={false} connectNulls={false} />
           ))}
         </Chart>

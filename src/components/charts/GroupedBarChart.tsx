@@ -1,7 +1,7 @@
 'use client';
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { fmtValue } from '@/lib/format';
+import { fmtValue, axisTick } from '@/lib/format';
 import { ChartTooltip, Legend } from './ChartTooltip';
 import { TYPE } from '@/lib/type';
 
@@ -25,7 +25,7 @@ export function GroupedBarChart({ data, seriesNames, fmt }: {
           <CartesianGrid vertical={false} />
           <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: TYPE.xxs, fill: 'var(--ink-3)' }}
                  interval={every} height={38} tickFormatter={(v) => trunc(String(v))} />
-          <YAxis tickFormatter={(v) => fmtValue(Number(v), fmt)} tickLine={false} axisLine={false} width={52} dx={-2} />
+          <YAxis tickFormatter={(v) => axisTick(Number(v), fmt)} tickLine={false} axisLine={false} width={40} dx={-2} />
           <Tooltip cursor={{ fill: 'color-mix(in srgb, var(--teal) 6%, transparent)' }} content={<T names={seriesNames} fmt={fmt} />} />
           <Bar dataKey="a" fill={C_A} radius={[4, 4, 0, 0]} maxBarSize={30} isAnimationActive />
           {two && <Bar dataKey="b" fill={C_B} radius={[4, 4, 0, 0]} maxBarSize={30} isAnimationActive />}

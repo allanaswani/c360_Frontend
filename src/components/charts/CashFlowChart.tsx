@@ -1,7 +1,7 @@
 'use client';
 
 import { Bar, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { fmtValue, kesFull } from '@/lib/format';
+import { kesFull, axisTick } from '@/lib/format';
 import { ChartTooltip, Legend } from './ChartTooltip';
 
 const C_IN = 'var(--cat-1)';
@@ -31,7 +31,7 @@ export function CashFlowChart({ months, to, height = 220 }: {
           <CartesianGrid vertical={false} />
           <XAxis dataKey="period" tickFormatter={(v) => label(String(v))} tickLine={false} axisLine={false}
                  interval="preserveStartEnd" minTickGap={18} dy={6} />
-          <YAxis tickFormatter={(v) => fmtValue(Number(v), 'kes')} tickLine={false} axisLine={false} width={56} dx={-2} />
+          <YAxis tickFormatter={(v) => axisTick(Number(v), 'kes')} tickLine={false} axisLine={false} width={40} dx={-2} />
           <ReferenceLine y={0} stroke="var(--hairline-strong)" />
           <Tooltip cursor={{ fill: 'color-mix(in srgb, var(--teal) 6%, transparent)' }}
                    content={({ active, payload, label: l }) => active && payload?.length ? (

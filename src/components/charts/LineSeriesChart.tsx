@@ -1,7 +1,7 @@
 'use client';
 
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { axisDateFormatter, dayMonth, fmtValue, seriesColor } from '@/lib/format';
+import { axisDateFormatter, dayMonth, fmtValue, seriesColor, axisTick } from '@/lib/format';
 import { ChartTooltip, Legend } from './ChartTooltip';
 
 interface S { name: string; dataKey: string; colorRole: number }
@@ -37,15 +37,15 @@ export function LineSeriesChart({
           </defs>
           <CartesianGrid vertical={false} />
           <XAxis dataKey={xKey} tickFormatter={(v) => tickFmt(v)} tickLine={false} axisLine={false} minTickGap={38} dy={6} />
-          <YAxis tickFormatter={(v) => fmtValue(Number(v), fmt)} tickLine={false} axisLine={false}
-                 width={fmt === 'kes' ? 52 : 34} dx={-2}
+          <YAxis tickFormatter={(v) => axisTick(Number(v), fmt)} tickLine={false} axisLine={false}
+                 width={40} dx={-2}
                  {...(wholeNumbers ? { allowDecimals: false } : {})} />
           <Tooltip cursor={{ stroke: 'var(--hairline-strong)', strokeWidth: 1 }} content={<T series={series} colors={colors} fmt={fmt} xKey={xKey} />} />
           {series.map((s) => (
-            <Area key={`a-${s.dataKey}`} type="monotone" dataKey={s.dataKey} stroke="none" fill={`url(#g-${s.dataKey})`} isAnimationActive animationDuration={1000} animationEasing="ease-out" />
+            <Area key={`a-${s.dataKey}`} type="linear" dataKey={s.dataKey} stroke="none" fill={`url(#g-${s.dataKey})`} isAnimationActive animationDuration={1000} animationEasing="ease-out" />
           ))}
           {series.map((s, i) => (
-            <Line key={`l-${s.dataKey}`} type="monotone" dataKey={s.dataKey} stroke={colors[i]} strokeWidth={2} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--chart-surface)' }} isAnimationActive animationDuration={1100} animationEasing="ease-out" animationBegin={i * 120} />
+            <Line key={`l-${s.dataKey}`} type="linear" dataKey={s.dataKey} stroke={colors[i]} strokeWidth={2} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--chart-surface)' }} isAnimationActive animationDuration={1100} animationEasing="ease-out" animationBegin={i * 120} />
           ))}
         </ComposedChart>
       </ResponsiveContainer>

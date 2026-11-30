@@ -121,3 +121,32 @@ export function displayName(name: string | null | undefined): string {
     return w.charAt(0).toUpperCase() + w.slice(1);
   });
 }
+
+/** Axis tick label: the unit lives in the card title and the tooltip, so a tick is just
+ *  a clean compact number ("0", "20K", "1.5M"). "KES 80K" on every tick wrapped onto two
+ *  lines in the axis gutter and repeated the same word six times per chart. */
+export function axisTick(value: number | null | undefined, fmt: 'kes' | 'count' | 'pct' | 'KES' = 'kes'): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return '';
+  if (fmt.toLowerCase() === 'pct') return pct(value);
+  const abs = Math.abs(value);
+  const s = value < 0 ? '-' : '';
+  const trim = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, ''));
+  if (abs >= 1e12) return `${s}${trim(abs / 1e12)}T`;
+  if (abs >= 1e9) return `${s}${trim(abs / 1e9)}B`;
+  if (abs >= 1e6) return `${s}${trim(abs / 1e6)}M`;
+  if (abs >= 1e4) return `${s}${trim(abs / 1e3)}K`;
+  return `${s}${abs.toLocaleString('en-KE')}`;
+}
+
+/** Clean axis ticks from 0 to just past ``max``: steps of 1, 2 or 5 x 10^n, about four
+ *  to six of them. Recharts' own split of a 2,600 domain gave 650 / 1300 / 1950. */
+export function niceTicks(max: number, target = 5): number[] {
+  if (!(max > 0)) return [0];
+  const raw = max / target;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? 10 * mag;
+  const top = Math.ceil(max / step) * step;
+  const out: number[] = [];
+  for (let v = 0; v <= top + step / 2; v += step) out.push(Math.round(v));
+  return out;
+}

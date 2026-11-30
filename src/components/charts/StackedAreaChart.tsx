@@ -1,7 +1,7 @@
 'use client';
 
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { axisDateFormatter, dayMonth, fmtValue, seriesColor } from '@/lib/format';
+import { axisDateFormatter, dayMonth, fmtValue, seriesColor, axisTick } from '@/lib/format';
 import { ChartTooltip, Legend } from './ChartTooltip';
 
 interface S { name: string; dataKey: string; colorRole: number }
@@ -25,23 +25,23 @@ export function StackedAreaChart({
           <defs>
             {series.map((s, i) => (
               <linearGradient key={s.dataKey} id={`sa-${s.dataKey}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={colors[i]} stopOpacity={0.42} />
-                <stop offset="100%" stopColor={colors[i]} stopOpacity={0.08} />
+                <stop offset="0%" stopColor={colors[i]} stopOpacity={0.16} />
+                <stop offset="100%" stopColor={colors[i]} stopOpacity={0.02} />
               </linearGradient>
             ))}
           </defs>
           <CartesianGrid vertical={false} />
           <XAxis dataKey="period" tickFormatter={(v) => tickFmt(v)} tickLine={false} axisLine={false} minTickGap={38} dy={6} />
-          <YAxis tickFormatter={(v) => fmtValue(Number(v), fmt)} tickLine={false} axisLine={false} width={fmt === 'kes' ? 52 : 34} dx={-2} />
+          <YAxis tickFormatter={(v) => axisTick(Number(v), fmt)} tickLine={false} axisLine={false} width={40} dx={-2} />
           <Tooltip cursor={{ stroke: 'var(--hairline-strong)', strokeWidth: 1 }} content={<T series={series} colors={colors} fmt={fmt} />} />
           {series.map((s, i) => (
-            <Area key={s.dataKey} type="monotone" dataKey={s.dataKey} stackId="1" stroke={colors[i]} strokeWidth={2}
+            <Area key={s.dataKey} type="linear" dataKey={s.dataKey} stackId="1" stroke={colors[i]} strokeWidth={2}
                   fill={`url(#sa-${s.dataKey})`} activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--chart-surface)' }}
                   isAnimationActive animationDuration={1000} animationEasing="ease-out" animationBegin={i * 120} />
           ))}
         </AreaChart>
       </ResponsiveContainer>
-      <Legend items={series.map((s, i) => ({ label: s.name, color: colors[i] }))} />
+      {series.length > 1 && <Legend items={series.map((s, i) => ({ label: s.name, color: colors[i] }))} />}
     </div>
   );
 }

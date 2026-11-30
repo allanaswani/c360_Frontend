@@ -11,7 +11,7 @@ import {
   YAxis,
 } from 'recharts';
 import type { Series } from '@/lib/types';
-import { axisDateFormatter, dayMonth, kes } from '@/lib/format';
+import { axisDateFormatter, dayMonth, kes, axisTick } from '@/lib/format';
 import { ChartTooltip, Legend } from './ChartTooltip';
 
 // Both series are KES → a single shared y-axis (never a dual-axis chart).
@@ -33,11 +33,11 @@ export function DisbursementBalance({ disbursed, balance }: { disbursed: Series;
           </defs>
           <CartesianGrid vertical={false} strokeDasharray="0" />
           <XAxis dataKey="period" tickFormatter={(v) => tickFmt(v)} tickLine={false} axisLine={false} minTickGap={40} dy={6} />
-          <YAxis tickFormatter={(v) => kes(v)} tickLine={false} axisLine={false} width={56} dx={-2} />
+          <YAxis tickFormatter={(v) => axisTick(Number(v), 'kes')} tickLine={false} axisLine={false} width={40} dx={-2} />
           <Tooltip cursor={{ stroke: 'var(--hairline-strong)', strokeWidth: 1 }} content={<DBTooltip />} />
-          <Area type="monotone" dataKey="balance" stroke="none" fill="url(#balFill)" isAnimationActive animationDuration={1000} animationEasing="ease-out" />
-          <Line type="monotone" dataKey="disbursed" stroke={C_DISB} strokeWidth={2} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--chart-surface)' }} strokeDasharray="5 3" isAnimationActive animationDuration={1200} animationEasing="ease-out" />
-          <Line type="monotone" dataKey="balance" stroke={C_BAL} strokeWidth={2} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--chart-surface)' }} isAnimationActive animationDuration={1100} animationEasing="ease-out" animationBegin={140} />
+          <Area type="linear" dataKey="balance" stroke="none" fill="url(#balFill)" isAnimationActive animationDuration={1000} animationEasing="ease-out" />
+          <Line type="linear" dataKey="disbursed" stroke={C_DISB} strokeWidth={2} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--chart-surface)' }} strokeDasharray="5 3" isAnimationActive animationDuration={1200} animationEasing="ease-out" />
+          <Line type="linear" dataKey="balance" stroke={C_BAL} strokeWidth={2} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--chart-surface)' }} isAnimationActive animationDuration={1100} animationEasing="ease-out" animationBegin={140} />
         </ComposedChart>
       </ResponsiveContainer>
       <Legend items={[{ label: 'Cumulative disbursed', color: C_DISB }, { label: 'Outstanding balance', color: C_BAL }]} />

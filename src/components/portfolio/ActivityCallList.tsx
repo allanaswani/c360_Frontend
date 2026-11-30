@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react';
 import type { ActivityProspects } from '@/lib/types';
 import { count, shortDate } from '@/lib/format';
 import { EmptyState, UnavailableState } from '../States';
-import { CallListChart } from './CallListChart';
+import { CallListChart, RULE_COLORS } from './CallListChart';
 import { useTableSort } from '../useTableSort';
 import s from '../ui.module.css';
 import t from '../table.module.css';
@@ -41,6 +41,7 @@ export function ActivityCallList({ data }: { data: ActivityProspects }) {
 
   const byBranch = data.by_branch ?? [];
   const byRm = data.by_rm ?? [];
+  const sharedMax = Math.max(0, ...byBranch.map((r) => r.total), ...byRm.map((r) => r.total));
 
   return (
     <div>
@@ -53,20 +54,25 @@ export function ActivityCallList({ data }: { data: ActivityProspects }) {
           <button key={r.rule_id} className={ins.chip} aria-pressed={rule === r.rule_id}
                   onClick={() => setRule(r.rule_id)} title={r.reason_short}
                   style={{ border: 'none', cursor: 'pointer', opacity: rule === r.rule_id ? 1 : 0.6 }}>
+            <span aria-hidden="true" style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, marginRight: 6,
+                                              background: RULE_COLORS[r.rule_id] ?? 'var(--cat-other)' }} />
             {r.product_name} · {count(r.customers)}
           </button>
         ))}
       </div>
+      {/* The rule chips above carry each rule's colour, so they are the legend for both
+          charts (it used to be printed twice under them). One shared scale, so a branch
+          bar and an RM bar of the same length mean the same count. */}
       {byBranch.length > 0 && (
-        <div className={s.chartGrid} style={{ marginTop: 0, marginBottom: 12 }}>
+        <div className={s.chartGrid} style={{ marginTop: 8, marginBottom: 12 }}>
           <div>
-            <div className="microlabel" style={{ marginBottom: 6 }}>Opportunities by branch, top {byBranch.length} (click a bar to list that branch)</div>
-            <CallListChart rows={byBranch} rules={data.rules} onPick={setBranch} />
+            <div className="microlabel" style={{ marginBottom: 6 }}>By branch, top {byBranch.length}. Click a bar to list that branch</div>
+            <CallListChart rows={byBranch} rules={data.rules} onPick={setBranch} legend={false} max={sharedMax} />
           </div>
           <div>
-            <div className="microlabel" style={{ marginBottom: 6 }}>Opportunities by current RM</div>
+            <div className="microlabel" style={{ marginBottom: 6 }}>By current RM</div>
             {byRm.length > 0
-              ? <CallListChart rows={byRm} rules={data.rules} onPick={setRm} />
+              ? <CallListChart rows={byRm} rules={data.rules} onPick={setRm} legend={false} max={sharedMax} />
               : <div style={{ fontSize: 'var(--t-xs)', color: 'var(--ink-3)' }}>The RM allocation could not be read, so opportunities are not split by RM.</div>}
           </div>
         </div>

@@ -24,7 +24,7 @@ export function TransactionTrend({ series }: { series: Series }) {
         <XAxis dataKey="period" tickFormatter={(v) => tickFmt(v)} tickLine={false} axisLine={false} minTickGap={40} dy={6} />
         <YAxis tickFormatter={(v) => count(v)} tickLine={false} axisLine={false} width={36} dx={-2} />
         <Tooltip cursor={{ stroke: 'var(--hairline-strong)', strokeWidth: 1 }} content={<TxnTooltip />} />
-        <Area type="monotone" dataKey="count" stroke={C} strokeWidth={2} fill="url(#txnFill)" activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--chart-surface)' }} isAnimationActive animationDuration={1200} animationEasing="ease-out" />
+        <Area type="linear" dataKey="count" stroke={C} strokeWidth={2} fill="url(#txnFill)" activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--chart-surface)' }} isAnimationActive animationDuration={1200} animationEasing="ease-out" />
       </AreaChart>
     </ResponsiveContainer>
   );
