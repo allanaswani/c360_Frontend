@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { CustomerHeader as Header, ValueSummary } from '@/lib/types';
-import { initials, kes, shortDate } from '@/lib/format';
+import { displayName, initials, kes, shortDate } from '@/lib/format';
 import { CountUp } from './CountUp';
 import s from './ui.module.css';
 import { TYPE } from '@/lib/type';
@@ -46,7 +46,7 @@ export function CustomerHeader({ header, value, asOf, lastTransaction, lastTxnLo
         <div className={s.identity}>
           <div className={s.avatar}>{initials(String(id.name.value))}</div>
           <div>
-            <div className={s.custName}>{String(id.name.value)}</div>
+            <div className={s.custName}>{displayName(String(id.name.value))}</div>
             <div className={s.custSub}>
               <span><b style={{ color: 'var(--ink-on-dark)' }}>{header.cust_id}</b></span>
               <span>· {String(id.segment.value)}</span>

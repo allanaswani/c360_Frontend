@@ -12,7 +12,7 @@
   font-size: var(--t-2xs); table-layout: auto;
 }
 .legend thead th {
-  font-size: var(--t-micro); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  font-size: var(--t-micro); font-weight: 700; letter-spacing: 0; text-transform: none;
   color: var(--ink-3); text-align: right; padding: 0 0 3px 10px; font-variant-numeric: tabular-nums;
 }
 .legend thead th:first-child { width: 100%; }

@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { BRAND } from '@/lib/brand';
+import '@fontsource-variable/inter';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth';
 import { AppShell } from '@/components/AppShell';
 import { asset } from '@/lib/asset';
 
-// HFCB's organisation typeface is Cambria (a serif), so the app is set in Cambria
-// with Georgia/Times as cross-platform fallbacks — see --font-sans in globals.css.
-// No web-font fetch: Cambria ships with the org's Windows/Office estate.
+// Inter (variable), self-hosted from the @fontsource package: bundled at build time,
+// so no request leaves the bank's network for a font. See --font-sans in globals.css.
 
 export const metadata: Metadata = {
   title: BRAND.appTitle,

@@ -30,18 +30,37 @@ export function OverviewView({ overview, onOpenDomain }: { overview: CustomerOve
   const data = slices.map((s) => ({ label: s.domain, value: s.value }));
   const colors = slices.map((s) => DOMAIN_COLOR[s.domain] ?? 'var(--cat-other)');
 
+  // Domains with nothing in them are one quiet line, not a card each with a red
+  // "not sourced" badge. A donut with one slice says nothing, so it shows only when
+  // value sits in two or more places.
+  const filled = overview.domain_snapshots.filter((x) => x.value !== null);
+  const empty = overview.domain_snapshots.filter((x) => x.value === null);
+  const showDonut = slices.filter((x) => (x.value ?? 0) > 0).length >= 2;
   return (
     <div className="fadeUp">
       <div className={ui.snapGrid}>
-        {overview.domain_snapshots.map((snap) => (
+        {filled.map((snap) => (
           <SnapshotCard key={snap.domain} snap={snap} onOpen={() => onOpenDomain(snap.tab)} />
         ))}
       </div>
+      {empty.length > 0 && (
+        <div className={ui.snapNone}>
+          {empty.map((x, i) => (
+            <span key={x.domain}>
+              {i > 0 && <span aria-hidden="true"> · </span>}
+              <button type="button" className={ui.snapNoneLink} onClick={() => onOpenDomain(x.tab)}>{x.domain}</button>
+              {': '}{x.label.charAt(0).toLowerCase() + x.label.slice(1)}
+            </span>
+          ))}
+        </div>
+      )}
 
-      <div className={ui.chartGrid}>
-        <Card title="Value by domain" question={overview.value_by_domain.question} note={overview.value_by_domain.note}>
-          <PartToWhole data={data} fmt="kes" colors={colors} centerLabel="Total" />
-        </Card>
+      <div className={showDonut ? ui.chartGrid : ui.chartGridOne}>
+        {showDonut && (
+          <Card title="Value by domain" question={overview.value_by_domain.question} note={overview.value_by_domain.note}>
+            <PartToWhole data={data} fmt="kes" colors={colors} centerLabel="Total" />
+          </Card>
+        )}
         <Card
           title="Relationship trend"
           question={overview.relationship_trend.question}
@@ -52,7 +71,9 @@ export function OverviewView({ overview, onOpenDomain }: { overview: CustomerOve
             data={overview.relationship_trend.series}
             series={[
               { name: 'Deposits', dataKey: 'deposits', colorRole: 1 },
-              { name: 'Loans', dataKey: 'loans', colorRole: 2 },
+              // No loans in the window: no orange line at zero and no "Loans" legend.
+              ...(overview.relationship_trend.series.some((p) => Number(p.loans) > 0)
+                ? [{ name: 'Loans', dataKey: 'loans', colorRole: 2 }] : []),
             ]}
             fmt="kes"
             height={196}

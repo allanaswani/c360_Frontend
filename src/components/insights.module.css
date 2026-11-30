@@ -73,3 +73,6 @@
 
 /* Facility usage over time: one small chart per active facility */
 .facHist { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 18px; margin-top: 12px; }
+
+/* The accounts not held, in one line under the held tiles. */
+.notHeld { color: var(--ink-3); margin-right: auto; }

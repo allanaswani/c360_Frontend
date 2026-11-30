@@ -19,7 +19,7 @@
 .summary_healthy .summaryWord { color: var(--pos); }
 .summary_degraded .summaryWord { color: #a07c00; }
 .summary_down .summaryWord { color: var(--coral); }
-.summaryStatL { font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin-top: 4px; }
+.summaryStatL { font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink-3); margin-top: 4px; }
 
 .delta { display: inline-block; margin-left: 8px; font-size: var(--t-2xs); font-weight: 700; }
 .deltaDown { color: var(--coral); }

@@ -104,3 +104,20 @@ export function initials(name: string): string {
     .map((p) => p[0]?.toUpperCase() ?? '')
     .join('');
 }
+
+// Words kept upper-case when an ALL-CAPS name is title-cased.
+const KEEP_UPPER = new Set(['LTD', 'PLC', 'HFCB', 'HF', 'KCB', 'NCBA', 'SACCO', 'NGO', 'CBK', 'KRA',
+  'KPLC', 'LLP', 'EPZ', 'II', 'III', 'IV', 'RM', 'ATM', 'POS', 'USA', 'UK', 'DFS']);
+
+/** Core banking stores names in capitals ("PATRICK NJOGU MURIITHI"), which reads as
+ *  shouting on screen. Title-case a name that is entirely upper-case; leave a name with
+ *  any lower-case letter as it was typed. Acronyms (LTD, HFCB, words with no vowel) stay. */
+export function displayName(name: string | null | undefined): string {
+  const s = String(name ?? '').trim();
+  if (!s || s !== s.toUpperCase()) return s;
+  return s.toLowerCase().replace(/[a-z0-9&'.]+/g, (w) => {
+    const up = w.toUpperCase();
+    if (KEEP_UPPER.has(up.replace(/\./g, '')) || !/[AEIOUY]/.test(up)) return up;
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  });
+}

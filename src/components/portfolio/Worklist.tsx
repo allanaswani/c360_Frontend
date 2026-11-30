@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { WorklistRow } from '@/lib/types';
-import { kes } from '@/lib/format';
+import { displayName, kes } from '@/lib/format';
 import { useTableSort } from '../useTableSort';
 import s from '../ui.module.css';
 import t from '../table.module.css';
@@ -54,7 +54,7 @@ export function Worklist({ rows }: { rows: WorklistRow[] }) {
               // include the product (and index) — cust_id alone collides.
               <tr key={`${r.cust_id}-${r.recommendation.product}-${i}`}>
                 <td>
-                  <Link href={`/customers/${r.cust_id}`} className={s.wl_cust}>{r.name}</Link>
+                  <Link href={`/customers/${r.cust_id}`} className={s.wl_cust}>{displayName(r.name)}</Link>
                   <div className={s.wl_id}>{r.cust_id}</div>
                 </td>
                 <td className={`${s.tRight} tnum`}>{kes(r.value)}</td>

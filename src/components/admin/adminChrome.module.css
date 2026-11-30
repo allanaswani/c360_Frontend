@@ -12,7 +12,7 @@
 .headMain { min-width: 0; }
 .eyebrow {
   display: flex; align-items: center; gap: 6px;
-  font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0; text-transform: none;
   color: var(--teal); margin-bottom: 5px;
 }
 .eyebrowLink { color: var(--ink-3); text-decoration: none; }
@@ -72,7 +72,7 @@
    is where the padding was going. */
 .sectionLabel {
   display: flex; align-items: baseline; gap: var(--s-3);
-  font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+  font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0; text-transform: none;
   color: var(--ink-3); margin: var(--s-4) 0 var(--s-2);
 }
 .sectionLabel::after {
@@ -120,7 +120,7 @@
 .table thead th {
   position: sticky; top: 0; z-index: 1;
   background: var(--surface-2); color: var(--ink-3);
-  font-size: var(--t-micro); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  font-size: var(--t-micro); font-weight: 700; letter-spacing: 0; text-transform: none;
   text-align: left; padding: 7px var(--s-4); white-space: nowrap;
   border-bottom: 1px solid var(--hairline);
 }

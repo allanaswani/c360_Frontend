@@ -48,7 +48,7 @@
 .brandWordmark { font-family: var(--font-display); font-size: var(--t-xl); letter-spacing: -0.01em; }
 .brandWordmark b { color: var(--gold); font-weight: 700; }
 .brandTag {
-  font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0; text-transform: none;
   color: var(--ink-on-dark-2); border: 1px solid rgba(159, 194, 204, 0.34);
   padding: 3px 7px; border-radius: var(--r-pill);
 }

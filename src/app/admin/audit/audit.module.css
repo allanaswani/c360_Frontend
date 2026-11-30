@@ -18,7 +18,7 @@
 .tableWrap { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; font-size: var(--t-xs); }
 .table thead th {
-  text-align: left; font-size: var(--t-micro); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;
+  text-align: left; font-size: var(--t-micro); text-transform: none; letter-spacing: 0; font-weight: 700;
   color: var(--ink-3); padding: 10px var(--s-4); border-bottom: 1px solid var(--hairline); white-space: nowrap;
   position: sticky; top: 0; background: var(--surface); z-index: 1;
 }
@@ -120,7 +120,7 @@
   padding: 10px 16px; border-bottom: 1px solid var(--hairline);
 }
 .changeAction {
-  font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0; text-transform: none;
   padding: 2px 8px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink-2);
 }
 .changeAction[data-action='+'] { color: var(--teal); background: color-mix(in srgb, var(--teal) 13%, transparent); }
@@ -133,7 +133,7 @@
 .changeSpacer { flex: 1; }
 .changeWho { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
 .changeExternal {
-  font-size: var(--t-micro); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  font-size: var(--t-micro); font-weight: 700; letter-spacing: 0; text-transform: none;
   padding: 1.5px 6px; border-radius: var(--r-pill);
   color: var(--slate); background: color-mix(in srgb, var(--slate) 15%, transparent);
 }

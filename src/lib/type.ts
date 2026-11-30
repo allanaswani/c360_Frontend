@@ -10,22 +10,22 @@
 // comment there is the authority on what each step is for.
 
 export const TYPE = {
-  /** 9.5 — uppercase key-labels, chart threshold captions. */
-  micro: 9.5,
-  /** 10.5 — axis ticks, dense table headers. */
-  xxxs: 10.5,
-  /** 11.5 — chart legends, captions, sub-values. */
-  xxs: 11.5,
-  /** 12.5 — the workhorse: table cells, secondary body. */
-  xs: 12.5,
-  /** 13.5 — body, form labels, list rows. */
-  sm: 13.5,
+  /** 11 — key-labels, chart threshold captions. */
+  micro: 11,
+  /** 11.5 — axis ticks, dense table headers. */
+  xxxs: 11.5,
+  /** 12 — chart legends, captions, sub-values. */
+  xxs: 12,
+  /** 13 — the workhorse: table cells, secondary body. */
+  xs: 13,
+  /** 14 — body, form labels, list rows. */
+  sm: 14,
   /** 15 — card titles, emphasised body, donut centre labels. */
   md: 15,
-  /** 17 — section headings. */
-  lg: 17,
-  /** 21 — page titles. */
-  xl: 21,
-  /** 26 — the one headline figure on a screen. */
-  xxl: 26,
+  /** 18 — section headings. */
+  lg: 18,
+  /** 24 — page titles. */
+  xl: 24,
+  /** 28 — the one headline figure on a screen. */
+  xxl: 28,
 } as const;

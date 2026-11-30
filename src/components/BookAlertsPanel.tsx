@@ -56,7 +56,7 @@ export function BookAlertsPanel() {
                         background: kind === sm.kind ? 'color-mix(in srgb, var(--teal) 6%, transparent)' : 'var(--surface)',
                         padding: '8px 12px', cursor: 'pointer', textAlign: 'left', minWidth: 170, color: 'var(--ink-1)',
                       }}>
-                <div style={{ fontSize: 'var(--t-2xs)', color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.06em' }}>{sm.label}</div>
+                <div style={{ fontSize: 'var(--t-2xs)', color: 'var(--ink-3)', textTransform: 'none', letterSpacing: '.06em' }}>{sm.label}</div>
                 <div className="tnum" style={{ fontSize: 'var(--t-lg)', fontWeight: 700, color: sm.count ? TONE[sm.kind] : 'var(--ink-3)' }}>
                   {count(sm.count)}
                 </div>

@@ -48,12 +48,12 @@
   --neg: var(--coral);
 
   /* --- LIGHT theme surfaces & ink --- */
-  --bg: #f4f6f7;              /* app background — cool paper, not pure white */
+  --bg: #f5f7f8;              /* app background — cool paper, not pure white */
   --surface: #ffffff;        /* raised card */
   --surface-2: #eef1f2;      /* inset / secondary panel */
   --surface-ink: #063a4e;    /* the navy header band */
-  --hairline: #e2e7e9;       /* 1px structure */
-  --hairline-strong: #cfd6d9;
+  --hairline: #e8ecee;       /* 1px structure - quieter: cards separate by shadow */
+  --hairline-strong: #d5dcdf;
   --ink-1: #0b2a36;          /* primary text (navy-black) */
   --ink-2: #43606b;          /* secondary text */
   --ink-3: #7a929b;          /* muted / captions */
@@ -66,8 +66,8 @@
   /* --- geometry: an intentional, non-uniform radius scale --- */
   --r-xs: 3px;
   --r-sm: 5px;
-  --r-md: 8px;
-  --r-lg: 12px;
+  --r-md: 10px;
+  --r-lg: 16px;
   --r-pill: 999px;
 
   /* --- spacing scale (4px base, used with intent, not uniformly) --- */
@@ -84,34 +84,36 @@
      This is a dense instrument read at arm's length by people scanning for the row
      that is wrong, and a 1.25 ratio would cost roughly a third of the rows on a
      screen. Ratio here is ~1.09 through the body range, widening for display. */
-  --t-micro: 9.5px;    /* uppercase key-labels; never sentence text */
-  --t-3xs: 10.5px;     /* dense table headers, chart ticks, badges */
-  --t-2xs: 11.5px;     /* captions, sub-values, chart legends */
-  --t-xs: 12.5px;      /* the workhorse: table cells, secondary body */
-  --t-sm: 13.5px;      /* body, form labels, list rows */
+  /* 2026-11-30 redesign: the floor moved up. 9.5-10.5px labels were unreadable at
+     arm's length and made every screen look busy; nothing is now below 11px. */
+  --t-micro: 11px;     /* key-labels */
+  --t-3xs: 11.5px;     /* dense table headers, chart ticks, badges */
+  --t-2xs: 12px;       /* captions, sub-values, chart legends */
+  --t-xs: 13px;        /* the workhorse: table cells, secondary body */
+  --t-sm: 14px;        /* body, form labels, list rows */
   --t-md: 15px;        /* card titles, emphasised body */
-  --t-lg: 17px;        /* section headings */
-  --t-xl: 21px;        /* page titles */
-  --t-2xl: 26px;       /* the one headline figure on a screen */
-  --t-3xl: 34px;       /* hero / landing only */
+  --t-lg: 18px;        /* section headings */
+  --t-xl: 24px;        /* page titles */
+  --t-2xl: 28px;       /* the one headline figure on a screen */
+  --t-3xl: 36px;       /* hero / landing only */
 
   /* Numerals carry the meaning in this app, so they get their own steps — a
      figure sits a step above the label next to it and uses tabular lining forms. */
   --t-num-sm: 15px;
-  --t-num-md: 19px;
-  --t-num-lg: 23px;
-  --t-num-xl: 30px;
+  --t-num-md: 20px;
+  --t-num-lg: 24px;
+  --t-num-xl: 32px;
 
   /* --- elevation: soft, low, brand-tinted (not default gray box-shadow) --- */
-  --shadow-sm: 0 1px 2px rgba(8, 75, 101, 0.05), 0 1px 1px rgba(8, 75, 101, 0.03);
-  --shadow-md: 0 2px 8px rgba(8, 75, 101, 0.07), 0 1px 2px rgba(8, 75, 101, 0.04);
-  --shadow-lg: 0 12px 34px rgba(8, 75, 101, 0.12);
+  --shadow-sm: 0 1px 3px rgba(8, 75, 101, 0.06), 0 1px 2px rgba(8, 75, 101, 0.03);
+  --shadow-md: 0 4px 14px rgba(8, 75, 101, 0.08), 0 1px 3px rgba(8, 75, 101, 0.04);
+  --shadow-lg: 0 18px 44px rgba(8, 75, 101, 0.14);
 
-  /* HFCB's organisation typeface is Cambria (serif) — used for headings/titles.
-     Body copy and every figure use a tabular humanist sans so dense money columns
-     stay legible and vertically aligned (classic serif-display + sans-text pairing). */
-  --font-display: Cambria, Georgia, "Times New Roman", serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  /* One modern sans for everything (2026-11-30): the Cambria serif headings made the
+     app look dated next to the sans body. Inter is self-hosted (see layout.tsx) and
+     has true tabular figures for money columns. */
+  --font-display: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-num: var(--font-sans);
 
   color-scheme: light;
@@ -168,8 +170,9 @@ html, body {
   background: var(--bg);
   color: var(--ink-1);
   font-family: var(--font-sans);
-  font-size: var(--t-md);
+  font-size: var(--t-sm);
   line-height: 1.5;
+  font-feature-settings: "cv11" 1, "ss01" 1;   /* Inter: single-storey a, open digits */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -181,8 +184,8 @@ html, body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.014em;
+  font-weight: 650;
+  letter-spacing: -0.022em;
   margin: 0;
   color: var(--ink-1);
 }
@@ -190,12 +193,13 @@ h1, h2, h3, h4 {
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; }
 
-/* Micro-label: the small uppercase caption used throughout for structure. */
+/* Micro-label: the small caption used throughout for structure. Sentence case since
+   2026-11-30 - dozens of tracked-out UPPERCASE labels were most of the visual noise. */
 .microlabel {
-  font-size: var(--t-3xs);
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--ink-3);
 }
 

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '@/lib/api';
 import type { CustomerSummary } from '@/lib/types';
 import { ErrorState, Skeleton } from '@/components/States';
-import { count, initials, kes } from '@/lib/format';
+import { count, displayName, initials, kes } from '@/lib/format';
 import { BRAND } from '@/lib/brand';
 import s from './home.module.css';
 import ui from '@/components/ui.module.css';
@@ -95,7 +95,7 @@ function CustomerRow({ c }: { c: CustomerSummary }) {
     <Link href={`/customers/${c.cust_id}`} className={s.row}>
       <div className={s.rowAvatar}>{initials(c.name)}</div>
       <div className={s.rowMain}>
-        <div className={s.rowName}>{c.name}</div>
+        <div className={s.rowName}>{displayName(c.name)}</div>
         <div className={s.rowMeta}>
           <span className="tnum">{c.cust_id}</span> · {c.segment} · {c.branch}
           {c.rm_name && <> · RM {c.rm_name}</>}

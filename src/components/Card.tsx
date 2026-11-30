@@ -25,9 +25,17 @@ export function Card({
   return (
     <section className={`${s.card} ${className ?? ''}`}>
       <header className={s.cardHead}>
-        <div>
-          <div className={s.cardTitle}>{title}</div>
-          {question && <div className={s.cardQ}>{question}</div>}
+        {/* The question stays (a product rule) but as a tooltip on an info mark, not a
+            grey line under every title - those lines were half the screen's noise. */}
+        <div className={s.cardTitleRow}>
+          <h3 className={s.cardTitle}>{title}</h3>
+          {question && (
+            <span className={s.cardQ} tabIndex={0} role="img" aria-label={question} title={question}>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.25" /><path d="M8 7.2v3.6M8 5.2h.01" strokeLinecap="round" />
+              </svg>
+            </span>
+          )}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           {status && <ProvenanceBadge status={status} note={note} />}

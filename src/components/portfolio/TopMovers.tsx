@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { MoverRow } from '@/lib/types';
-import { kes, pct } from '@/lib/format';
+import { displayName, kes, pct } from '@/lib/format';
 import s from '../ui.module.css';
 
 /** Top movers — "who needs attention this period?". A ranked, clickable list with
@@ -17,7 +17,7 @@ export function TopMovers({ rows }: { rows: MoverRow[] }) {
         return (
           <Link key={m.cust_id} href={`/customers/${m.cust_id}`} className={s.moverRow}>
             <div className={s.moverMain}>
-              <div className={s.moverName}>{m.name}</div>
+              <div className={s.moverName}>{displayName(m.name)}</div>
               <div className={s.moverMeta}>{m.segment} · {kes(m.value)}</div>
             </div>
             <div className={s.moverBarWrap}>

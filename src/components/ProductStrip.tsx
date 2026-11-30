@@ -26,25 +26,26 @@ export function ProductStrip({ block }: { block: InsightBlock<ProductMix> | null
       </div>
     );
   }
+  // Held accounts get a tile each; the ones not held are one quiet line, not a row
+  // of "Not held" tiles that outnumbered the real holdings (2026-11-30 redesign).
+  const held = mix.headline.filter((h) => h.held);
+  const notHeld = mix.headline.filter((h) => !h.held);
   return (
     <div className={s.strip} aria-label="Accounts held">
-      {mix.headline.map((h) => (
+      {held.map((h) => (
         <div key={h.key} className={s.tile}>
           <div className={s.tileLabel}>
-            <span className={`${s.mark} ${h.held ? s.markHeld : ''}`} aria-hidden />
+            <span className={`${s.mark} ${s.markHeld}`} aria-hidden />
             {h.label}
           </div>
-          {h.held ? (
-            <>
-              <div className={s.tileValue}>{kes(h.balance)}</div>
-              <div className={s.tileSub}>{h.accounts} {h.accounts === 1 ? 'account' : 'accounts'}</div>
-            </>
-          ) : (
-            <div className={`${s.tileValue} ${s.tileValueNone}`}>Not held</div>
-          )}
+          <div className={s.tileValue}>{kes(h.balance)}</div>
+          <div className={s.tileSub}>{h.accounts} {h.accounts === 1 ? 'account' : 'accounts'}</div>
         </div>
       ))}
       <div className={s.loanRow}>
+        {notHeld.length > 0 && (
+          <span className={s.notHeld}>Not held: {notHeld.map((h) => h.label).join(', ')}</span>
+        )}
         <span>Loans</span>
         {mix.loans.length === 0 ? (
           <span>none outstanding</span>

@@ -193,11 +193,9 @@ export default function CustomerPage({ params }: { params: Promise<{ id: string 
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, marginBottom: 12, flexWrap: 'wrap' }}>
             <div>
-              <div style={{ fontSize: TYPE.md, fontWeight: 600, letterSpacing: '-0.01em' }}>{(DOMAIN_LABEL[tab] ?? DOMAIN_LABEL.hfcb).title}</div>
+              <div style={{ fontSize: TYPE.lg, fontWeight: 650, letterSpacing: '-0.02em' }}>{(DOMAIN_LABEL[tab] ?? DOMAIN_LABEL.hfcb).title}</div>
               <div style={{ fontSize: TYPE.xs, color: 'var(--ink-3)', marginTop: 2 }}>
-                {(DOMAIN_LABEL[tab] ?? DOMAIN_LABEL.hfcb).sub}
-                {meta?.as_of ? ` · ${freshnessLine(meta)}` : ''}
-                {' · the period filter drives the trend charts only'}
+                {meta?.as_of ? freshnessLine(meta).replace(/^./, (c) => c.toUpperCase()) : (DOMAIN_LABEL[tab] ?? DOMAIN_LABEL.hfcb).sub}
               </div>
             </div>
             <PeriodFilter value={period} onChange={(p) => setParam('period', p)} />

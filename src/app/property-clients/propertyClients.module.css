@@ -84,8 +84,8 @@
   border-radius: var(--r-xs);
   font-size: var(--t-micro);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--teal);
   background: color-mix(in srgb, var(--teal) 12%, transparent);
   white-space: nowrap;
@@ -102,8 +102,8 @@
   border-radius: var(--r-xs);
   font-size: var(--t-micro);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--slate);
   background: color-mix(in srgb, var(--slate) 15%, transparent);
   white-space: nowrap;
