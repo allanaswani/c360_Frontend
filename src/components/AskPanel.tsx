@@ -8,7 +8,7 @@ const SUGGESTED = [
   'Brief me before I meet this customer.',
   'How have they repaid their loans this year?',
   'What does the bank earn from them, and is it rising?',
-  'What could explain a drop in their mobile loan limit?',
+  'What do their transactions say they need?',
 ];
 
 type Turn = { q: string; text?: string; error?: string; truncated?: boolean };
@@ -116,7 +116,7 @@ export function AskPanel({ custId, customerName }: { custId: string; customerNam
                 <textarea ref={inputRef} className={s.input} rows={1} value={q} maxLength={500} disabled={busy}
                           onChange={(e) => setQ(e.target.value)}
                           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(q); } }}
-                          placeholder="Ask about this customer, e.g. why might their limit have dropped?"
+                          placeholder="Ask about this customer, e.g. how have their deposits moved this year?"
                           aria-label="Question about this customer" />
                 <button type="submit" className={s.send} disabled={busy || !q.trim()}>{busy ? 'Asking…' : 'Ask'}</button>
               </form>
