@@ -86,8 +86,9 @@ export function HFCBView({ domain, insights, custId, latest }: {
 
   return (
     <div className="fadeUp">
-      <StatStrip stats={stats} />
-      <StatStrip stats={eco} />
+      {/* One strip. A tile whose only content is "Not sourced" (AUM, profitability
+          until their feed is wired) is left out - two of four big tiles said nothing. */}
+      <StatStrip stats={[...stats, ...eco.filter((x) => x.value !== 'Not sourced')]} />
 
       {insights === undefined ? (
         <div className={`${ui.card}`} style={{ padding: 8, marginTop: 12 }}>

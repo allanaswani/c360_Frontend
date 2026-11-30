@@ -79,7 +79,7 @@ function AccountsCard({ data }: { data: Insights }) {
         !b.data || b.data.deposits.length === 0 ? <EmptyState title="No deposit accounts with a balance" /> : (
           <RankedBars fmt="kes" rows={b.data.deposits.filter((g) => g.balance > 0).map((g) => ({
             label: g.label, value: g.balance,
-            meta: `${g.accounts} ${g.accounts === 1 ? 'account' : 'accounts'} · ${g.products.join(', ')}`,
+            meta: `${g.accounts} ${g.accounts === 1 ? 'account' : 'accounts'}`,   // product names are in All accounts below
           }))} />
         )}
     </Card>

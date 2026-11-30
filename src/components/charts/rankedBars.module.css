@@ -10,7 +10,7 @@
   padding: 3px 0; min-height: 26px;
 }
 /* A row carrying a second fact gets a fourth column for it. */
-.row:has(.meta) { grid-template-columns: minmax(84px, 128px) 1fr 46px 64px; }
+.row:has(.meta) { grid-template-columns: minmax(84px, 140px) 1fr 46px minmax(64px, max-content); }
 
 .label {
   font-size: var(--t-2xs); color: var(--ink-2); text-align: right;
@@ -20,7 +20,7 @@
 /* The bar and its value share a line, so the eye never crosses a gutter to pair them. */
 .track { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
 .fill {
-  height: 15px; border-radius: 0 3px 3px 0; flex: none;
+  height: 14px; border-radius: 0 4px 4px 0; flex: none;
   min-width: 2px; max-width: calc(100% - 64px);
   transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -34,8 +34,7 @@
   font-variant-numeric: tabular-nums lining-nums; text-align: right; white-space: nowrap;
 }
 .meta {
-  font-size: var(--t-3xs); color: var(--ink-3); text-align: right;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: var(--t-2xs); color: var(--ink-3); text-align: right; white-space: nowrap;
 }
 
 @media (max-width: 560px) {
