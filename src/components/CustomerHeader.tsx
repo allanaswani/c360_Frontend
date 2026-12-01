@@ -201,5 +201,5 @@ function RiskChip({ label, metric }: { label: string; metric: { value: string | 
  *  add the word only when the name does not already carry it. */
 function branchLabel(raw: string): string {
   const name = displayName(raw);
-  return /branch/i.test(name) ? name : `${name} branch`;
+  return /\bbranch\b/i.test(name) ? name : `${name} branch`;
 }

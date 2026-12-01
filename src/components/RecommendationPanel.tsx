@@ -109,33 +109,45 @@ function RecCard({ item, index, row, canLog, outcome, onRecord }: {
   canLog: boolean; outcome?: RecOutcome; onRecord: (item: RecommendationItem, o: RecOutcome) => void;
 }) {
   const isMl = item.rule_id.startsWith('ml.');
-  const pct = isMl && item.score !== null ? Math.round(item.score * 100) : null;
+  const v2 = isMl && item.lift != null;
+  // v1 printed "18% fit" - a raw propensity with no reference point. v2 says how many
+  // times the bank-wide rate this customer's chance is, which an RM can act on.
+  const badge = v2 ? `${Math.round(item.lift!)}× more likely`
+    : isMl && item.score !== null ? `${Math.round(item.score * 100)}% model score`
+    : item.basis === 'activity' ? 'From their transactions' : 'From what they hold';
+  const facts = item.evidence ?? [];
   return (
     <div className={`${s.recItem} ${row ? s.recItemTile : ''}`} style={{ animationDelay: `${index * 70}ms` }}>
       <span className={s.recIndex}>{index}</span>
       <div className={s.recMain}>
         <div className={s.recProduct}>
-          {item.product_name}
+          {item.url ? (
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className={s.recLink}
+               title="Open the product page on hfcb.co.ke">
+              {item.product_name}
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </a>
+          ) : item.product_name}
+        </div>
+        <div className={s.recBadges}>
+          <span className={v2 ? s.recBadgeStrong : s.recBadge}>{badge}</span>
           <span className={s.recDomainTag}>{item.domain}</span>
-          {pct !== null && <span className={s.recPropTag} title="Model-estimated propensity to take this product">{pct}% fit</span>}
         </div>
         <div className={s.recReason}>{item.reason}</div>
-        {item.evidence && item.evidence.length > 0 && (
-          <ul className={s.recEvidence}>
-            {item.evidence.map((e) => <li key={e}>{e}</li>)}
-          </ul>
-        )}
-        {pct !== null && (
-          <div className={s.recMeter} aria-hidden>
-            <span className={s.recMeterFill} style={{ width: `${Math.max(4, pct)}%` }} />
+        {facts.length > 0 && (
+          <div className={s.recWhy}>
+            <div className={s.recWhyHead}>{v2 ? 'What points to it' : 'Evidence'}</div>
+            <ul className={s.recWhyList}>
+              {facts.map((e) => <li key={e}>{e}</li>)}
+            </ul>
           </div>
         )}
         <div className={s.recRule}>
-          {isMl
-            ? <>Model {item.rule_id.replace('ml.', '')} · propensity {pct}%</>
-            : item.basis === 'activity'
-              ? <>From their transactions · rule {item.rule_id}</>
-              : <>Rule {item.rule_id} · {item.score === null ? 'score n/a (rules)' : `score ${item.score}`}</>}
+          {v2 ? <>Model {item.rule_id.replace('ml.', '')}, tested on later months it never saw</>
+            : isMl ? <>Model {item.rule_id.replace('ml.', '')}</>
+            : item.basis === 'activity' ? <>Activity rule {item.rule_id}</> : <>Holdings rule {item.rule_id}</>}
         </div>
 
         {canLog && (

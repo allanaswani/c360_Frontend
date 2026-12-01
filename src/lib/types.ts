@@ -543,6 +543,12 @@ export interface RecommendationItem {
   /** What the suggestion rests on: the customer's transactions, the model, or what
    *  they hold. */
   basis?: 'activity' | 'model' | 'holdings';
+  /** Model v2: times the bank-wide rate, that rate, the product page and the horizon
+   *  (days) the chance refers to. Null for rules and the v1 model. */
+  lift?: number | null;
+  base_rate?: number | null;
+  url?: string | null;
+  horizon_days?: number | null;
 }
 
 // ---- Generic non-core domain payload (Whizz / Properties / Bancassurance) ----
