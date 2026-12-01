@@ -20,7 +20,7 @@
 
 .head { margin: 8px 0 18px; }
 .headRow { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 2px 0 12px; flex-wrap: wrap; }
-.title { font-family: var(--font-display); font-size: var(--t-num-lg); font-weight: 700; letter-spacing: -0.02em; color: var(--ink-1); }
+.title { font-family: var(--font-display); font-size: 30px; font-weight: 750; letter-spacing: -0.035em; color: var(--ink-1); line-height: 1.15; }
 .headMeta { display: flex; align-items: center; gap: 12px; font-size: var(--t-xs); color: var(--ink-3); }
 .snapChip {
   font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0; text-transform: none;

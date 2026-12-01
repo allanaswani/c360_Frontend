@@ -165,8 +165,11 @@ export default function CustomerPage({ params }: { params: Promise<{ id: string 
           servicing RM and identification — as one dense row docked under the hero. Each
           tile shows its answer on the face and opens its full panel in place; stacking
           these as four full-width cards buried the score and the RM below the fold. */}
+      {/* Standing signals and accounts held share one row: a customer with one signal
+          (just their ID) no longer gets a full-width card for a single number. */}
+      <div className={ui.stripRow}>
       {detail && (
-        <div style={{ marginTop: 12 }}>
+        <div className={ui.stripSignals}>
           <SignalStrip
             bio={detail.header.bio}
             bureau={detail.header.credit_bureau}
@@ -179,12 +182,13 @@ export default function CustomerPage({ params }: { params: Promise<{ id: string 
       {/* Current / savings / fixed deposit / … held or not, and loan types. Bank
           customers only: a property or insurance client holds no bank account. */}
       {detail && !detail.header.property_client && !detail.header.insurance_client && (
-        <div style={{ marginTop: 12 }}>
+        <div className={ui.stripAccounts}>
           <SafeSection name="Accounts held">
             <ProductStrip block={insightsFailed ? { status: 'unavailable', data: null } : insights ? insights.products : null} />
           </SafeSection>
         </div>
       )}
+      </div>
 
       <div className={ui.custShell}>
         {/* main column — the domain data, brought up right under the header */}

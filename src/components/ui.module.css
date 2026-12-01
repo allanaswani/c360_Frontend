@@ -127,16 +127,15 @@
 /* ---------- stat strip (headline metrics, non-uniform) ---------- */
 .statStrip {
   display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
-  background: var(--surface); border: 1px solid var(--hairline);
+  background: var(--surface); border: 1px solid color-mix(in srgb, var(--hairline) 70%, transparent);
   border-radius: var(--r-lg); box-shadow: var(--shadow-sm); overflow: hidden;
 }
-.stat { padding: var(--s-3) var(--s-4); border-left: 1px solid var(--hairline); position: relative; }
-.stat:first-child { border-left: none; }
-.statLead { background: linear-gradient(180deg, color-mix(in srgb, var(--teal) 5%, var(--surface)), var(--surface)); }
+.stat { padding: var(--s-4) var(--s-5); border-left: 1px solid var(--hairline); border-top: 1px solid var(--hairline); margin-top: -1px; margin-left: -1px; position: relative; }
+.statLead { background: none; }
 .statLabelRow { display: flex; align-items: center; gap: var(--s-2); margin-bottom: 6px; }
-.statLabel { font-size: var(--t-3xs); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink-3); }
-.statValue { font-family: var(--font-num); font-weight: 700; font-size: var(--t-lg); letter-spacing: -0.01em; color: var(--ink-1); font-variant-numeric: tabular-nums lining-nums; }
-.statValueLead { font-size: var(--t-num-lg); }
+.statLabel { font-size: var(--t-xs); font-weight: 500; color: var(--ink-3); }
+.statValue { font-family: var(--font-num); font-weight: 700; font-size: 22px; letter-spacing: -0.025em; color: var(--ink-1); font-variant-numeric: tabular-nums lining-nums; }
+.statValueLead { font-size: 28px; }
 .statMeta { font-size: var(--t-2xs); color: var(--ink-3); margin-top: 3px; }
 .statPos { color: var(--pos); }
 .statNeg { color: var(--neg); }
@@ -272,9 +271,9 @@
    (score, stage, collateral type, servicing RM) so the strip reads without a click; the
    click opens that tile's full panel inside the same card, so the detail arrives in
    place instead of as a fifth stacked card below the fold. */
-.sigRow { display: flex; flex-wrap: wrap; }
+.sigRow { display: flex; flex-wrap: wrap; height: 100%; }
 .sigTile {
-  position: relative; flex: 1 1 170px; min-width: 170px;
+  position: relative; flex: 1 1 190px; min-width: 190px;
   display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
   padding: 11px 28px 12px var(--s-4);
   background: none; border: none; border-left: 1px solid var(--hairline);
@@ -308,6 +307,14 @@
 .sigTile:hover .sigChev { opacity: 0.9; }
 .sigTile[data-open='true'] .sigChev { transform: rotate(180deg); opacity: 1; }
 .sigPanel { border-top: 1px solid var(--hairline); }
+.sigCard { height: 100%; }
+
+/* Signals + accounts held, one row (see customers/[id]/page.tsx). The signal strip is
+   as wide as its tiles; opening a tile's panel gives it the whole row. */
+.stripRow { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-4); align-items: stretch; }
+.stripSignals { flex: 0 1 auto; min-width: 0; }
+.stripSignals:has([data-open='true']) { flex-basis: 100%; }
+.stripAccounts { flex: 1 1 420px; min-width: 0; }
 /* The panels keep their own heads (they carry the source and pull date) but shed their
    card frame — inside the strip they are one continuous surface, not a nested card. */
 .sigPanel .card { border: none; box-shadow: none; border-radius: 0; }
@@ -683,7 +690,7 @@
 
 /* ---------- portfolio page head ---------- */
 .pfHead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-5); margin-bottom: var(--s-4); flex-wrap: wrap; }
-.pfTitle { font-size: var(--t-2xl); letter-spacing: -0.03em; margin-top: 4px; }
+.pfTitle { font-size: 30px; font-weight: 750; letter-spacing: -0.035em; margin-top: 4px; line-height: 1.15; }
 .pfSub { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-xs); color: var(--ink-3); margin-top: 6px; flex-wrap: wrap; }
 .scopeChip { font-size: var(--t-2xs); font-weight: 600; letter-spacing: 0.03em; color: var(--teal); background: color-mix(in srgb, var(--teal) 12%, transparent); border-radius: var(--r-pill); padding: 3px 10px; }
 .freshDot { color: var(--ink-3); font-size: var(--t-2xs); }
