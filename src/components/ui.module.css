@@ -5,9 +5,10 @@
 
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
-  height: 56px; padding: 0 var(--s-6);
-  background: var(--surface);
-  border-bottom: 1px solid var(--hairline);
+  height: 60px; padding: 0 var(--s-6);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--hairline) 80%, transparent);
   position: sticky; top: 0; z-index: 40;
 }
 .brand { display: flex; align-items: center; gap: var(--s-5); }
@@ -25,9 +26,9 @@
 @media (max-width: 640px) { .backHomeLabel { display: none; } }
 .brandLink { display: flex; align-items: center; gap: var(--s-3); }
 .nav { display: flex; align-items: center; gap: var(--s-1); }
-.navItem { font-size: var(--t-sm); font-weight: 600; color: var(--ink-3); padding: 6px 12px; border-radius: var(--r-sm); transition: color 0.14s, background 0.14s; }
+.navItem { font-size: var(--t-sm); font-weight: 550; color: var(--ink-2); padding: 7px 14px; border-radius: var(--r-pill); transition: color 0.14s, background 0.14s; }
 .navItem:hover { color: var(--ink-1); background: var(--surface-2); }
-.navItemActive { color: var(--teal); background: color-mix(in srgb, var(--teal) 10%, transparent); }
+.navItemActive, .navItemActive:hover { color: var(--surface); background: var(--ink-1); }
 @media (max-width: 640px) { .nav { display: none; } }
 .logoTile {
   width: 32px; height: 32px; border-radius: 8px;
@@ -35,7 +36,7 @@
   display: grid; place-items: center; box-shadow: var(--shadow-sm);
 }
 .logoTile img { display: block; object-fit: contain; }
-.brandName { font-family: var(--font-display); font-weight: 600; font-size: var(--t-md); letter-spacing: -0.01em; }
+.brandName { font-family: var(--font-display); font-weight: 700; font-size: var(--t-md); letter-spacing: -0.02em; }
 .brandName b { color: var(--teal); font-weight: 600; }
 .brandTag {
   font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0; color: var(--navy);
@@ -55,7 +56,7 @@
    read as prose set their own ch-based cap (see .custSummary, .sub). */
 .content {
   flex: 1; width: 100%; margin: 0 auto;
-  padding: var(--s-4) var(--s-5) var(--s-8);
+  padding: var(--s-6) var(--s-6) var(--s-9);
   max-width: 1880px;
 }
 /* Past the cap the gutters would grow again, so let the padding take the slack. */
@@ -81,17 +82,17 @@
 /* ---------- segmented control (period filter) ---------- */
 .segment {
   display: inline-flex; padding: 3px; gap: 2px;
-  background: var(--surface-2); border: 1px solid var(--hairline);
-  border-radius: var(--r-md);
+  background: var(--surface-2); border: none;
+  border-radius: var(--r-pill);
 }
 .segItem {
   border: none; background: transparent; cursor: pointer;
-  padding: 5px 12px; border-radius: var(--r-sm);
+  padding: 6px 14px; border-radius: var(--r-pill);
   font-size: var(--t-xs); font-weight: 600; color: var(--ink-3);
   transition: all 0.16s cubic-bezier(0.16,1,0.3,1);
 }
 .segItem:hover { color: var(--ink-1); }
-.segItemActive { background: var(--surface); color: var(--teal); box-shadow: var(--shadow-sm); }
+.segItemActive { background: var(--surface); color: var(--ink-1); box-shadow: var(--shadow-sm); }
 
 /* ---------- provenance badge ---------- */
 .badge {
@@ -158,42 +159,59 @@
 }
 .meterSub { grid-column: 1 / -1; font-size: var(--t-2xs); color: var(--ink-3); }
 
-/* ---------- customer header band ---------- */
+/* ---------- customer header ----------
+   2026-12-01: a light profile header replaced the dark navy gradient slab with boxed
+   chips. Name and value in dark ink, facts as label/value pairs split by hairlines. */
 .headerBand {
   background:
-    radial-gradient(120% 160% at 88% -30%, color-mix(in srgb, var(--teal) 34%, transparent), transparent 60%),
-    linear-gradient(120deg, var(--surface-ink), #0a2c3b);
-  border-radius: var(--r-lg); padding: var(--s-6) var(--s-7);
-  color: var(--ink-on-dark); box-shadow: var(--shadow-md);
+    radial-gradient(90% 140% at 100% 0%, color-mix(in srgb, var(--teal) 9%, transparent), transparent 55%),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--hairline) 70%, transparent);
+  border-radius: var(--r-lg); padding: var(--s-6) var(--s-7) var(--s-5);
+  color: var(--ink-1); box-shadow: var(--shadow-sm);
   position: relative; overflow: hidden;
 }
-.headerTop { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); }
-.identity { display: flex; gap: var(--s-4); align-items: center; }
+.headerTop { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; }
+.identity { display: flex; gap: var(--s-5); align-items: center; min-width: 0; }
 .avatar {
-  width: 52px; height: 52px; border-radius: 13px; flex: none;
-  background: color-mix(in srgb, #fff 12%, transparent);
-  border: 1px solid color-mix(in srgb, #fff 18%, transparent);
+  width: 64px; height: 64px; border-radius: 20px; flex: none;
+  background: linear-gradient(140deg, var(--teal), var(--navy));
   display: grid; place-items: center; font-family: var(--font-display);
-  font-weight: 600; font-size: var(--t-lg); color: #fff; letter-spacing: -0.02em;
+  font-weight: 650; font-size: 22px; color: #fff; letter-spacing: -0.02em;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--teal) 30%, transparent);
 }
-.custName { font-family: var(--font-display); font-size: var(--t-xl); font-weight: 650; letter-spacing: -0.025em; color: #fff; }
-.custSub { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin-top: 5px; font-size: var(--t-xs); color: var(--ink-on-dark-2); }
-.custSub span { display: inline-flex; align-items: center; gap: 5px; }
-.custSummary { margin-top: 8px; max-width: 62ch; font-size: var(--t-sm); line-height: 1.5; color: var(--ink-on-dark); opacity: 0.92; }
-.headerBackLink { font-size: var(--t-xs); color: var(--ink-on-dark-2); display: inline-flex; align-items: center; gap: 5px; margin-bottom: var(--s-3); }
-.headerBackLink:hover { color: #fff; }
+.custName { font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink-1); line-height: 1.15; }
+.custSub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin-top: 6px; font-size: var(--t-sm); color: var(--ink-2); }
+.custSub > span { display: inline-flex; align-items: center; gap: 5px; }
+.custSub > span + span::before { content: ''; width: 3px; height: 3px; border-radius: 50%; background: var(--ink-3); margin: 0 10px; opacity: 0.7; }
+.custIdTag {
+  font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-1);
+  background: var(--surface-2); padding: 1px 8px; border-radius: var(--r-pill); font-size: var(--t-xs);
+}
+.custSummary { margin: 10px 0 0; max-width: 64ch; font-size: var(--t-sm); line-height: 1.55; color: var(--ink-2); }
+.headerBackLink { font-size: var(--t-xs); font-weight: 500; color: var(--ink-3); display: inline-flex; align-items: center; gap: 5px; margin-bottom: var(--s-4); }
+.headerBackLink:hover { color: var(--teal); }
 
-.riskRow { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
-.riskChip {
-  display: inline-flex; flex-direction: column; gap: 3px;
-  padding: 10px 16px; border-radius: var(--r-md);
-  background: color-mix(in srgb, #fff 7%, transparent);
-  border: 1px solid transparent;
-  font-size: var(--t-sm); min-width: 120px;
+.riskRow {
+  display: flex; flex-wrap: wrap; gap: var(--s-3) 0; margin-top: var(--s-5);
+  padding-top: var(--s-4); border-top: 1px solid var(--hairline);
 }
-.riskChip .microlabel { color: var(--ink-on-dark-2); font-size: var(--t-micro); }
-.riskChipVal { font-weight: 600; color: #fff; font-size: var(--t-md); }
-.riskChipPending { color: var(--gold); font-weight: 600; font-size: var(--t-sm); }
+.riskChip {
+  display: inline-flex; flex-direction: column; gap: 4px;
+  padding: 0 var(--s-6); border-left: 1px solid var(--hairline);
+  font-size: var(--t-sm); min-width: 0;
+}
+.riskChip:first-child { padding-left: 0; border-left: none; }
+.riskChip .microlabel { color: var(--ink-3); font-size: var(--t-2xs); }
+.riskChipVal { font-weight: 600; color: var(--ink-1); font-size: var(--t-md); }
+.riskChipPending { color: var(--ink-3); font-weight: 500; font-size: var(--t-sm); }
+
+@media (max-width: 720px) {
+  .headerBand { padding: var(--s-5); }
+  .custName { font-size: 22px; }
+  .avatar { width: 52px; height: 52px; border-radius: 16px; font-size: 18px; }
+  .riskChip { padding: 0 var(--s-4); }
+}
 
 /* ---------- export control ----------
    One button per table, three formats behind it. Sized to sit inline in a filter
@@ -472,23 +490,27 @@
 .idHit b { color: var(--ink-1); font-weight: 600; }
 
 /* ---------- domain tabs ---------- */
-.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--hairline); margin: var(--s-4) 0 var(--s-3); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--hairline); margin: var(--s-6) 0 var(--s-4); }
 .tab {
-  padding: 12px 20px; font-size: var(--t-md); font-weight: 600; color: var(--ink-3);
+  padding: 12px 16px; font-size: var(--t-md); font-weight: 550; color: var(--ink-3);
   border: none; background: none; cursor: pointer; position: relative; border-radius: var(--r-sm) var(--r-sm) 0 0;
   display: inline-flex; align-items: center; gap: 8px;
 }
 .tab:hover { color: var(--ink-1); }
-.tabActive { color: var(--teal); }
-.tabActive::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; background: var(--teal); border-radius: 2px; }
+.tabActive { color: var(--ink-1); font-weight: 650; }
+.tabActive::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: var(--ink-1); border-radius: 2px; }
 .tabDot { width: 6px; height: 6px; border-radius: 50%; background: var(--prov-preview); }
 
 /* ---------- recommendation panel ---------- */
 /* The box is .card; this only exists so the panel can be targeted. */
 .recPanel { composes: card; }
-.recHead { padding: var(--s-4) var(--s-5) var(--s-3); border-bottom: 1px solid var(--hairline); display: flex; align-items: center; justify-content: space-between; }
-.recTitle { font-size: var(--t-sm); font-weight: 600; display: flex; align-items: center; gap: 8px; }
-.recSpark { width: 15px; height: 15px; color: var(--teal); }
+.recHead {
+  padding: var(--s-4) var(--s-5); display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--teal) 10%, var(--surface)), var(--surface) 70%);
+  border-bottom: 1px solid var(--hairline);
+}
+.recTitle { font-size: var(--t-md); font-weight: 650; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+.recSpark { width: 18px; height: 18px; color: var(--teal); }
 .recList { display: flex; flex-direction: column; }
 .recGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(198px, 1fr)); gap: var(--s-3); padding: var(--s-3) var(--s-4) var(--s-4); }
 .recItem { padding: var(--s-4) var(--s-5); border-bottom: 1px solid var(--hairline); display: flex; gap: var(--s-3); align-items: flex-start; transition: background 0.15s, transform 0.15s, border-color 0.15s; }
@@ -497,11 +519,11 @@
 .recItemTile { border: 1px solid var(--hairline); border-radius: var(--r-md); padding: var(--s-3); }
 .recItemTile:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--teal) 42%, var(--hairline)); background: var(--surface); box-shadow: var(--shadow-md); }
 .recItemTile { animation: cardIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.recIndex { width: 22px; height: 22px; border-radius: 6px; flex: none; background: color-mix(in srgb, var(--teal) 13%, transparent); color: var(--teal); font-size: var(--t-2xs); font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+.recIndex { width: 24px; height: 24px; border-radius: 50%; flex: none; background: var(--ink-1); color: var(--surface); font-size: var(--t-2xs); font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
 .recMain { flex: 1; min-width: 0; }
-.recProduct { font-size: var(--t-sm); font-weight: 600; color: var(--ink-1); display: flex; align-items: center; gap: 8px; }
-.recDomainTag { font-size: var(--t-micro); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink-3); border: 1px solid var(--hairline-strong); border-radius: var(--r-xs); padding: 1px 5px; }
-.recReason { font-size: var(--t-xs); color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
+.recProduct { font-size: var(--t-md); font-weight: 650; letter-spacing: -0.01em; color: var(--ink-1); display: flex; align-items: center; gap: 8px; }
+.recDomainTag { font-size: var(--t-micro); font-weight: 600; color: var(--ink-2); background: var(--surface-2); border-radius: var(--r-pill); padding: 2px 8px; }
+.recReason { font-size: var(--t-sm); color: var(--ink-2); margin-top: 6px; line-height: 1.55; }
 .recRule { font-size: var(--t-2xs); color: var(--ink-3); margin-top: 5px; }
 /* The facts behind an activity-based suggestion, so an RM can check before calling. */
 .recEvidence {
@@ -521,14 +543,14 @@
 .recMeterFill { display: block; height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--teal), var(--sea-green)); transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 
 /* Outcome logging — the RM marks what happened; these become model training labels. */
-.recOutcomes { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--hairline); }
-.recOutcomeLabel { font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink-3); margin-right: 2px; }
+.recOutcomes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 12px; padding: 3px; background: var(--surface-2); border-radius: var(--r-pill); width: fit-content; max-width: 100%; }
+.recOutcomeLabel { font-size: var(--t-2xs); font-weight: 600; color: var(--ink-3); margin: 0 4px 0 8px; }
 .recOutcomeBtn {
   font-family: var(--font-sans); font-size: var(--t-2xs); font-weight: 600; color: var(--ink-2);
-  background: var(--surface); border: 1px solid var(--hairline-strong); border-radius: var(--r-pill);
-  padding: 3px 10px; cursor: pointer; transition: all 0.13s;
+  background: transparent; border: 1px solid transparent; border-radius: var(--r-pill);
+  padding: 4px 11px; cursor: pointer; transition: all 0.13s;
 }
-.recOutcomeBtn:hover { border-color: var(--teal); color: var(--teal); }
+.recOutcomeBtn:hover { background: var(--surface); color: var(--ink-1); }
 .recOutcome_pitched { background: color-mix(in srgb, var(--slate) 16%, transparent); border-color: var(--slate); color: var(--slate); }
 .recOutcome_accepted { background: color-mix(in srgb, var(--pos) 16%, transparent); border-color: var(--pos); color: var(--pos); }
 .recOutcome_declined { background: color-mix(in srgb, var(--coral) 14%, transparent); border-color: var(--coral); color: var(--coral); }
@@ -617,7 +639,9 @@
 .linkedFig { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
 .linkedFigVal { font-size: var(--t-sm); font-weight: 600; color: var(--ink-1); }
 .linkedChevron { flex: none; color: var(--ink-3); }
-.skeleton { background: linear-gradient(90deg, var(--surface-2) 25%, var(--hairline) 37%, var(--surface-2) 63%); background-size: 320px 100%; border-radius: var(--r-sm); animation: shimmer 1.3s infinite linear; }
+/* A soft pulse, not a hard grey shimmer band sweeping every block at once. */
+.skeleton { background: color-mix(in srgb, var(--surface-2) 70%, var(--surface)); border-radius: var(--r-lg); animation: skPulse 1.6s ease-in-out infinite; }
+@keyframes skPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 
 /* ---------- stacked composition bar ---------- */
 .stackBar { display: flex; height: 30px; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-2); margin: var(--s-2) 0 var(--s-4); box-shadow: inset 0 0 0 1px var(--hairline); }

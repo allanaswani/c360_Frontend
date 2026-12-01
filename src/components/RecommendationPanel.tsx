@@ -49,13 +49,14 @@ export function RecommendationPanel({ data, custId, layout = 'stack' }:
   return (
     <div className={s.recPanel}>
       <div className={s.recHead}>
-        <span className={s.recTitle}>
+        {/* The engine id (ml.lgbm-v1+activity) is for support, not for an RM: it moves
+            to the title's tooltip instead of sitting in the header. */}
+        <span className={s.recTitle} title={`Engine: ${data.engine_version}`}>
           <svg className={s.recSpark} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8z" />
           </svg>
           Next best product
         </span>
-        <span className="microlabel">{data.engine_version}</span>
       </div>
 
       {held && (

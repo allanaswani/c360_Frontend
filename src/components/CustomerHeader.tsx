@@ -48,16 +48,16 @@ export function CustomerHeader({ header, value, asOf, lastTransaction, lastTxnLo
           <div>
             <div className={s.custName}>{displayName(String(id.name.value))}</div>
             <div className={s.custSub}>
-              <span><b style={{ color: 'var(--ink-on-dark)' }}>{header.cust_id}</b></span>
-              <span>· {String(id.segment.value)}</span>
+              <span className={s.custIdTag}>#{header.cust_id}</span>
+              <span>{displayName(String(id.segment.value))}</span>
               {/* An organisation, or a client from a register that has no branches,
                   legitimately has no branch. Printing it unconditionally rendered
                   the literal text "null branch". */}
-              {id.branch.value != null && <span>· {String(id.branch.value)} branch</span>}
-              {id.rm_name.value && <span>· RM {String(id.rm_name.value)}</span>}
+              {id.branch.value != null && <span>{branchLabel(String(id.branch.value))}</span>}
+              {id.rm_name.value && <span>RM {displayName(String(id.rm_name.value))}</span>}
               {id.rm_previous?.value && (
                 <span title="Reassigned from a previous relationship manager" style={{ opacity: 0.75 }}>
-                  · prev. {String(id.rm_previous.value)}
+                  prev. {displayName(String(id.rm_previous.value))}
                 </span>
               )}
             </div>
@@ -65,13 +65,13 @@ export function CustomerHeader({ header, value, asOf, lastTransaction, lastTxnLo
           </div>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <div className="microlabel" style={{ color: 'var(--ink-on-dark-2)' }}>{heroLabel}</div>
-          <div className="tnum" style={{ fontFamily: 'var(--font-num)', fontWeight: 700, fontSize: TYPE.xxl, color: '#fff', letterSpacing: '-0.01em' }}>
+          <div className="microlabel">{heroLabel}</div>
+          <div style={{ fontFamily: 'var(--font-num)', fontWeight: 700, fontSize: 34, color: 'var(--ink-1)', letterSpacing: '-0.03em', lineHeight: 1.15 }}>
             {heroValue == null
               ? <span style={{ fontSize: TYPE.md }} title="The warehouse did not answer in time. Reload shortly.">not available right now</span>
               : <CountUp value={heroValue} format={(n) => kes(n)} />}
           </div>
-          <div style={{ fontSize: TYPE.xxs, color: 'var(--ink-on-dark-2)' }}>as of {shortDate(asOf)}</div>
+          <div style={{ fontSize: TYPE.xxs, color: 'var(--ink-3)' }}>as of {shortDate(asOf)}</div>
         </div>
       </div>
 
@@ -126,7 +126,7 @@ function StatusChip({ active, lastTransaction, asOf }: {
       <span className="microlabel">Status</span>
       <span className={s.riskChipVal}>
         {active ? 'Active' : 'Dormant'}
-        {caveat && <span style={{ color: 'var(--ink-on-dark-2)', fontWeight: 500 }}> · no recent activity</span>}
+        {caveat && <span style={{ color: 'var(--ink-3)', fontWeight: 500 }}> · no recent activity</span>}
       </span>
     </div>
   );
@@ -173,7 +173,7 @@ function LastTxnChip({ metric, loading, asOf }: {
       <span className={s.riskChipVal} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
         {color && <span className={s.badgeDot} style={{ background: color }} />}
         {shortDate(val)}
-        <span style={{ color: 'var(--ink-on-dark-2)', fontWeight: 500 }}>· {ago}</span>
+        <span style={{ color: 'var(--ink-3)', fontWeight: 500 }}>· {ago}</span>
       </span>
     </div>
   );
@@ -195,4 +195,11 @@ function RiskChip({ label, metric }: { label: string; metric: { value: string | 
       )}
     </div>
   );
+}
+
+/** "KOMAROCK BRANCH" + " branch" printed "KOMAROCK BRANCH branch". Title-case it and
+ *  add the word only when the name does not already carry it. */
+function branchLabel(raw: string): string {
+  const name = displayName(raw);
+  return /branch/i.test(name) ? name : `${name} branch`;
 }
