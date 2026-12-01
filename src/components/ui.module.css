@@ -962,3 +962,21 @@
   content: ''; position: absolute; left: 2px; top: 5px; width: 8px; height: 5px;
   border-left: 2px solid var(--teal); border-bottom: 2px solid var(--teal); transform: rotate(-45deg);
 }
+
+/* Pitch brief (Claude) inside the Next best product panel. */
+.recBriefBtn {
+  font: inherit; font-size: var(--t-2xs); font-weight: 650; cursor: pointer;
+  color: #fff; background: var(--ink-1); border: none; border-radius: var(--r-pill); padding: 5px 12px;
+}
+.recBriefBtn:disabled { opacity: 0.6; cursor: default; }
+.recBriefSummary { padding: 12px 20px; font-size: var(--t-sm); line-height: 1.5; color: var(--ink-1); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); border-bottom: 1px solid var(--hairline); }
+.recBriefErr { padding: 10px 20px; font-size: var(--t-xs); color: var(--neg); border-bottom: 1px solid var(--hairline); }
+.recBriefNote { margin-top: 4px; font-size: var(--t-2xs); color: var(--ink-3); }
+.recBrief { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-md); border-left: 3px solid var(--hairline-strong); background: var(--surface-2); }
+.recBriefLead { border-left-color: var(--teal); background: color-mix(in srgb, var(--teal) 8%, var(--surface)); }
+.recBriefHold { border-left-color: var(--gold); background: color-mix(in srgb, var(--gold) 10%, var(--surface)); }
+.recBriefVerdict { font-size: var(--t-2xs); font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+.recBriefWhy { margin: 0 0 6px; font-size: var(--t-xs); line-height: 1.5; color: var(--ink-1); }
+.recBriefOpener { margin: 0 0 6px; font-size: var(--t-xs); font-style: italic; color: var(--ink-1); }
+.recBriefList { margin: 0 0 6px; padding-left: 18px; font-size: var(--t-xs); line-height: 1.5; color: var(--ink-1); }
+.recBriefCheck { font-size: var(--t-2xs); color: var(--ink-2); }

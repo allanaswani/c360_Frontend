@@ -609,6 +609,8 @@ export const api = {
   askStatus: (id: string) => request<{ enabled: boolean }>(`/customers/${id}/ask/`),
   ask: (id: string, question: string) =>
     request<AskAnswer>(`/customers/${id}/ask/`, { method: 'POST', body: { question } }),
+  pitchBrief: (id: string) =>
+    request<PitchBrief>(`/customers/${id}/pitch-brief/`, { method: 'POST', body: {} }),
   // recommendation outcome-logging (the feedback loop)
   recFeedbackList: (custId: string) =>
     request<{ results: RecFeedback[] }>(`/recommendations/feedback/?cust_id=${encodeURIComponent(custId)}`),
@@ -619,3 +621,21 @@ export const api = {
     request<PortfolioOverview>(`/portfolio/overview/?period=${encodeURIComponent(period)}`),
   worklist: () => request<Worklist>('/portfolio/worklist/'),
 };
+
+/** Pitch brief (backend c360/advisor.py): Claude orders the panel's recommendations
+ *  for this customer and says how to open. Never adds a product. */
+export interface PitchBriefPick {
+  product: string;
+  verdict: 'lead' | 'also' | 'hold';
+  why: string;
+  opener: string;
+  talking_points: string[];
+  check_first: string[];
+}
+export interface PitchBrief {
+  enabled: boolean;
+  summary?: string;
+  picks?: PitchBriefPick[];
+  model?: string;
+  error?: string | { detail?: string };
+}

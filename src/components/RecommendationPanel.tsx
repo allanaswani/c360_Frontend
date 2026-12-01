@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { api, type RecFeedback, type RecOutcome } from '@/lib/api';
+import { api, type PitchBrief, type PitchBriefPick, type RecFeedback, type RecOutcome } from '@/lib/api';
 import type { Recommendations, RecommendationItem } from '@/lib/types';
 import { EmptyState } from './States';
 import s from './ui.module.css';
@@ -21,6 +21,28 @@ export function RecommendationPanel({ data, custId, layout = 'stack' }:
 
   // Outcomes already recorded for this customer, keyed by product.
   const [outcomes, setOutcomes] = useState<Record<string, RecOutcome>>({});
+  // Pitch brief: only offered when the assistant is switched on; written on request.
+  const [briefOn, setBriefOn] = useState(false);
+  const [brief, setBrief] = useState<PitchBrief | null>(null);
+  const [briefBusy, setBriefBusy] = useState(false);
+  useEffect(() => {
+    if (!custId) return;
+    let live = true;
+    api.askStatus(custId).then((d) => live && setBriefOn(!!d.enabled)).catch(() => {});
+    return () => { live = false; };
+  }, [custId]);
+  const askBrief = () => {
+    if (!custId || briefBusy) return;
+    setBriefBusy(true);
+    api.pitchBrief(custId)
+      .then(setBrief)
+      .catch((e) => setBrief({ enabled: true, error: e.message }))
+      .finally(() => setBriefBusy(false));
+  };
+  const briefFor = (product: string) => brief?.picks?.find((p) => p.product === product);
+  const briefError = brief?.error ? (typeof brief.error === 'string' ? brief.error : brief.error.detail ?? 'Could not write the brief.') : null;
+  // With a brief, cards follow its order: lead, then also, then hold.
+  const rank = { lead: 0, also: 1, hold: 2 } as const;
 
   useEffect(() => {
     if (!custId) return;
@@ -57,7 +79,19 @@ export function RecommendationPanel({ data, custId, layout = 'stack' }:
           </svg>
           Next best product
         </span>
+        {briefOn && items.length > 0 && (
+          <button type="button" className={s.recBriefBtn} onClick={askBrief} disabled={briefBusy}
+                  title="Claude reads the customer record and these suggestions, and says which to open with and how">
+            {briefBusy ? 'Writing…' : brief?.picks ? 'Rewrite brief' : 'Pitch brief'}
+          </button>
+        )}
       </div>
+      {(brief?.summary || briefError) && (
+        <div className={briefError ? s.recBriefErr : s.recBriefSummary}>
+          {briefError ?? brief?.summary}
+          {!briefError && <div className={s.recBriefNote}>Written by Claude from this record. It orders and explains the suggestions; it does not approve anything.</div>}
+        </div>
+      )}
 
       {held && (
         <div className={s.withheldBanner}>
@@ -87,9 +121,12 @@ export function RecommendationPanel({ data, custId, layout = 'stack' }:
         </EmptyState>
       ) : (
         <div className={row ? s.recGrid : s.recList}>
-          {items.map((item, i) => (
+          {[...items]
+            .sort((a, b) => (briefFor(a.product) ? rank[briefFor(a.product)!.verdict] : 1)
+                          - (briefFor(b.product) ? rank[briefFor(b.product)!.verdict] : 1))
+            .map((item, i) => (
             <RecCard key={`${item.domain}-${item.product}`} item={item} index={i + 1} row={row}
-              canLog={!!custId} outcome={outcomes[item.product]} onRecord={record} />
+              canLog={!!custId} outcome={outcomes[item.product]} onRecord={record} brief={briefFor(item.product)} />
           ))}
         </div>
       )}
@@ -104,9 +141,10 @@ const OUTCOME_OPTS: { key: RecOutcome; label: string }[] = [
   { key: 'not_relevant', label: 'Not relevant' },
 ];
 
-function RecCard({ item, index, row, canLog, outcome, onRecord }: {
+function RecCard({ item, index, row, canLog, outcome, onRecord, brief }: {
   item: RecommendationItem; index: number; row: boolean;
   canLog: boolean; outcome?: RecOutcome; onRecord: (item: RecommendationItem, o: RecOutcome) => void;
+  brief?: PitchBriefPick;
 }) {
   const isMl = item.rule_id.startsWith('ml.');
   const v2 = isMl && item.lift != null;
@@ -136,6 +174,21 @@ function RecCard({ item, index, row, canLog, outcome, onRecord }: {
           <span className={s.recDomainTag}>{item.domain}</span>
         </div>
         <div className={s.recReason}>{item.reason}</div>
+        {brief && (
+          <div className={`${s.recBrief} ${brief.verdict === 'hold' ? s.recBriefHold : brief.verdict === 'lead' ? s.recBriefLead : ''}`}>
+            <div className={s.recBriefVerdict}>
+              {brief.verdict === 'lead' ? 'Open with this' : brief.verdict === 'hold' ? 'Hold for now' : 'Raise after the lead'}
+            </div>
+            <p className={s.recBriefWhy}>{brief.why}</p>
+            {brief.verdict !== 'hold' && brief.opener && <p className={s.recBriefOpener}>“{brief.opener}”</p>}
+            {brief.talking_points.length > 0 && brief.verdict !== 'hold' && (
+              <ul className={s.recBriefList}>{brief.talking_points.map((t) => <li key={t}>{t}</li>)}</ul>
+            )}
+            {brief.check_first.length > 0 && (
+              <div className={s.recBriefCheck}><b>Check first:</b> {brief.check_first.join(' · ')}</div>
+            )}
+          </div>
+        )}
         {facts.length > 0 && (
           <div className={s.recWhy}>
             <div className={s.recWhyHead}>{v2 ? 'What points to it' : 'Evidence'}</div>
