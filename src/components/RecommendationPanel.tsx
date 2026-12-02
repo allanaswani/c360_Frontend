@@ -115,9 +115,8 @@ export function RecommendationPanel({ data, custId, layout = 'stack' }:
       )}
 
       {items.length === 0 ? (
-        <EmptyState title="No strong cross-sell signal">
-          The model and rules don’t see a confident next product for this customer right now —
-          so nothing is suggested rather than a weak or generic match.
+        <EmptyState title="No product to pitch yet">
+          {data.empty_note ?? 'No model pick reaches 3× the bank-wide rate for similar customers, and no activity rule applies.'}
         </EmptyState>
       ) : (
         <div className={row ? s.recGrid : s.recList}>

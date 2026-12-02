@@ -689,6 +689,8 @@ export interface Recommendations {
   };
   items: RecommendationItem[];
   withheld: RecommendationItem[];
+  /** Why nothing is suggested, from the customer's own facts. */
+  empty_note?: string | null;
 }
 
 // ---- Customer insights (/customers/:id/insights/) ----
