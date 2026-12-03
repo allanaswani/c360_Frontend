@@ -24,6 +24,10 @@ export function TopBar() {
   const onBook = pathname.startsWith('/book');
   const onProperty = pathname.startsWith('/property-clients');
   const onInsurance = pathname.startsWith('/insurance-clients');
+  // Whole-book links come from the signed-in user, not from /meta: when the
+  // warehouse is congested /meta is slow, and the links used to vanish with it.
+  const { user: me } = useAuth();
+  const wholeBook = meta?.scope?.whole_book ?? me?.scope?.whole_book ?? false;
 
   // Where "back to apps" goes — the HFCB app launcher, OUTSIDE this app's
   // /customer-360 basePath. A plain <a> (not next/link) so the prefix isn't added;
@@ -54,12 +58,12 @@ export function TopBar() {
           <Link href="/book" className={`${s.navItem} ${onBook ? s.navItemActive : ''}`}>My book</Link>
           {/* The property register — a separate customer universe, and whole-book
               only, so it is hidden from an RM whose book contains none of it. */}
-          {meta?.scope?.whole_book && (
+          {wholeBook && (
             <Link href="/property-clients" className={`${s.navItem} ${onProperty ? s.navItemActive : ''}`}>
               Property clients
             </Link>
           )}
-          {meta?.scope?.whole_book && (
+          {wholeBook && (
             <Link href="/insurance-clients" className={`${s.navItem} ${onInsurance ? s.navItemActive : ''}`}>
               Insurance clients
             </Link>
