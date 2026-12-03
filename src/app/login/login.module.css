@@ -166,3 +166,23 @@
   text-align: center; line-height: 1.45; transition: color 140ms ease;
 }
 .ssoLink:hover { color: var(--teal); text-decoration: underline; }
+
+/* ---------- 2026-12-03 redesign ----------
+   Sans-serif headings to match the app; softer, larger controls. */
+.brandWordmark { font-family: var(--font-sans); font-weight: 650; letter-spacing: -0.02em; }
+.brandHeadline { font-family: var(--font-sans); font-weight: 750; letter-spacing: -0.04em; line-height: 1.05; }
+.form { max-width: 400px; }
+.title { font-family: var(--font-sans); font-size: 32px; font-weight: 750; letter-spacing: -0.04em; margin-bottom: 8px; }
+.subtitle { font-size: var(--t-md); margin-bottom: 28px; }
+.label { font-size: var(--t-sm); margin-bottom: 7px; }
+.input { height: 48px; padding: 0 15px; border-radius: 12px; box-shadow: 0 1px 2px rgba(8, 75, 101, 0.05); }
+.input:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 14%, transparent); }
+.otpInput { height: 56px; }
+.field { margin-bottom: 18px; }
+.submit {
+  height: 48px; padding: 0 18px; border-radius: 12px; margin-top: 10px;
+  background: linear-gradient(140deg, var(--teal), color-mix(in srgb, var(--teal) 70%, var(--navy)));
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--teal) 70%, transparent);
+}
+.submit:hover:not(:disabled) { background: linear-gradient(140deg, color-mix(in srgb, var(--teal) 90%, #000), var(--navy)); }
+.error, .success { border-radius: 12px; padding: 12px 14px; }

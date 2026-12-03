@@ -130,3 +130,13 @@
   .coverage { gap: var(--s-3); }
   .projects { display: none; }
 }
+
+/* ---------- 2026-12-03 redesign ---------- */
+.head { margin: 4px 0 18px; }
+.coverage {
+  padding: 18px 22px; border-radius: 16px; background: var(--surface);
+  box-shadow: 0 1px 2px rgba(8, 75, 101, 0.04); margin-bottom: 16px;
+}
+.covVal { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; }
+.covNote { font-size: var(--t-sm); }
+.toggle { border-radius: 10px; }

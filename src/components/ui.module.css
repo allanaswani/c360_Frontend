@@ -980,3 +980,51 @@
 .recBriefOpener { margin: 0 0 6px; font-size: var(--t-xs); font-style: italic; color: var(--ink-1); }
 .recBriefList { margin: 0 0 6px; padding-left: 18px; font-size: var(--t-xs); line-height: 1.5; color: var(--ink-1); }
 .recBriefCheck { font-size: var(--t-2xs); color: var(--ink-2); }
+
+/* ==========================================================================
+   2026-12-03 redesign pass - one language with the home page and Operations.
+   ========================================================================== */
+
+/* Headline metrics: separate tiles with air between them. The lead tile carries
+   the brand gradient, as on Monitoring, so the first number is read first. */
+.statStrip { gap: 12px; background: none; border: none; box-shadow: none; overflow: visible; }
+.stat {
+  margin: 0; padding: 18px 20px 16px; border: 1px solid var(--hairline); border-radius: 16px;
+  background: var(--surface); box-shadow: 0 1px 2px rgba(8, 75, 101, 0.04);
+}
+.statLead {
+  border-color: transparent; color: #fff;
+  background: linear-gradient(140deg, var(--navy), color-mix(in srgb, var(--teal) 85%, var(--navy)));
+  box-shadow: 0 10px 28px -14px color-mix(in srgb, var(--navy) 70%, transparent);
+}
+.statLead .statLabel, .statLead .statMeta { color: rgba(255, 255, 255, 0.78); }
+.statLead .statValue, .statLead .statPos, .statLead .statNeg { color: #fff; }
+.statValue { font-size: 24px; }
+.statValueLead { font-size: 30px; }
+.statMeta { font-size: var(--t-xs); margin-top: 4px; }
+
+/* Cards: calm and still. A dashboard whose panels jump on hover reads as a demo. */
+.card { border: 1px solid var(--hairline); border-radius: 16px; box-shadow: 0 1px 2px rgba(8, 75, 101, 0.04); }
+.card:hover { transform: none; box-shadow: 0 1px 2px rgba(8, 75, 101, 0.04), 0 8px 24px -16px rgba(8, 75, 101, 0.25); border-color: var(--hairline); }
+.cardHead { padding: 16px 20px 6px; }
+.cardTitle { font-size: 15px; font-weight: 650; }
+.cardBody { padding: 8px 20px 20px; }
+
+/* Portfolio header */
+.pfHead { margin: 4px 0 20px; }
+.pfTitle { font-size: 32px; letter-spacing: -0.04em; margin-top: 6px; }
+.pfSub { font-size: var(--t-sm); margin-top: 8px; }
+.scopeChip { font-size: var(--t-xs); letter-spacing: 0; padding: 4px 11px; }
+.pfLink {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--hairline-strong); color: var(--ink-1);
+  box-shadow: 0 1px 2px rgba(8, 75, 101, 0.05);
+}
+.pfLink:hover { text-decoration: none; border-color: var(--teal); color: var(--teal); }
+.pfTrio, .chartGrid { gap: 14px; }
+.chartGrid { margin-top: 14px; }
+
+/* Customer page tabs: a quieter rail with a teal underline. */
+.tab { border-radius: 10px 10px 0 0; }
+.tab:hover { background: color-mix(in srgb, var(--ink-1) 4%, transparent); }
+.tabActive::after { background: var(--teal); height: 2.5px; }

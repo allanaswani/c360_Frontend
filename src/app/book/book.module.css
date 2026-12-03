@@ -123,3 +123,28 @@
 .barVal { font-family: var(--font-num); font-size: var(--t-xs); font-weight: 700; color: var(--ink-1); white-space: nowrap; grid-column: 2; font-variant-numeric: tabular-nums; }
 .barTrack { height: 8px; border-radius: 999px; background: var(--hairline); overflow: hidden; grid-column: 1 / -1; }
 .barFill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--teal), var(--light-teal)); transition: width 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ---------- 2026-12-03 redesign ---------- */
+.head { margin: 4px 0 20px; }
+.title { font-family: var(--font-sans); font-size: 32px; font-weight: 750; letter-spacing: -0.04em; }
+.headMeta { font-size: var(--t-sm); }
+.snapChip { font-size: var(--t-xs); border-radius: 999px; padding: 4px 11px; }
+.layout { gap: 14px; margin-top: 14px; }
+.rail { gap: 14px; }
+.cardTitle { font-size: 15px; font-weight: 650; }
+.cardTitle .count { font-size: var(--t-xs); }
+.cardSub { font-size: var(--t-sm); }
+.cardPad { padding: 18px 20px; }
+.topRow { padding: 10px 10px; border-radius: 12px; }
+.topRow:hover { background: color-mix(in srgb, var(--teal) 6%, transparent); }
+.avatar { width: 36px; height: 36px; border-radius: 10px; font-size: var(--t-xs); color: var(--navy); background: color-mix(in srgb, var(--teal) 14%, var(--surface)); }
+:global([data-theme="dark"]) .avatar { color: var(--light-teal); }
+.topName { font-size: var(--t-md); }
+.topSeg { font-size: var(--t-xs); letter-spacing: 0; font-weight: 500; }
+.topAum { font-size: var(--t-md); }
+.topContrib { font-size: var(--t-xs); }
+.shareTrack { height: 6px; }
+.bsBar { border-radius: 10px; height: 36px; }
+.barLabel, .barVal { font-size: var(--t-sm); }
+.barCount { font-size: var(--t-xs); }
+.nplNum { font-size: 34px; letter-spacing: -0.03em; }

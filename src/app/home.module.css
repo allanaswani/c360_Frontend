@@ -192,3 +192,8 @@
   .home .search { height: 56px; font-size: var(--t-md); }
   .below { margin-top: 36px; }
 }
+
+/* List pages (insurance, property) share .title: match the app's 32px page title. */
+.title { font-size: 32px; letter-spacing: -0.04em; }
+.home .title { font-size: 48px; letter-spacing: -0.045em; }
+@media (max-width: 640px) { .home .title { font-size: 34px; } }
