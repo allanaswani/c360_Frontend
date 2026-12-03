@@ -26,3 +26,16 @@
 }
 .totalsLabel { font-size: var(--t-2xs); color: var(--ink-3); margin-right: auto; }
 .total b { font-weight: 600; color: var(--ink-1); }
+
+/* 2026-12-03: controls match the rest of the app. */
+.tools { gap: 10px; margin-bottom: 12px; }
+.search, .filter {
+  font-size: var(--t-sm); min-height: 36px; padding: 0 12px; border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(8, 75, 101, 0.04);
+}
+.search:focus, .filter:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 12%, transparent); }
+.count { font-size: var(--t-xs); }
+.scroll { border-bottom: none; }
+.totals { padding: 12px 14px 4px; font-size: var(--t-sm); border-top: 1px solid var(--hairline); margin-top: 2px; }
+.totalsLabel { font-size: var(--t-xs); }
+.arrow { font-size: 9px; }

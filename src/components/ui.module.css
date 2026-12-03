@@ -1028,3 +1028,44 @@
 .tab { border-radius: 10px 10px 0 0; }
 .tab:hover { background: color-mix(in srgb, var(--ink-1) 4%, transparent); }
 .tabActive::after { background: var(--teal); height: 2.5px; }
+
+/* ---------- 2026-12-03: customer page tabs and tables ----------
+   Domain tabs become one segmented control: a recessed track with the open tab
+   raised in white. Reads as navigation, not as a row of links over a rule. */
+.tabs {
+  display: inline-flex; gap: 2px; padding: 4px; margin: 24px 0 18px;
+  background: var(--surface-2); border: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+  border-radius: 13px; max-width: 100%; overflow-x: auto;
+}
+.tab {
+  padding: 8px 16px; border-radius: 9px; font-size: var(--t-sm); font-weight: 600;
+  color: var(--ink-3); white-space: nowrap; display: inline-flex; align-items: center; gap: 7px;
+}
+.tab:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); color: var(--ink-1); }
+.tabActive { background: var(--surface); color: var(--ink-1); box-shadow: 0 1px 2px rgba(8, 75, 101, 0.08), 0 2px 8px -2px rgba(8, 75, 101, 0.12); }
+.tabActive:hover { background: var(--surface); }
+.tabActive::after { display: none; }
+
+/* Tables: readable size, quiet header, room per row. */
+.table { font-size: var(--t-sm); }
+.table thead th { font-size: var(--t-xs); font-weight: 600; padding: 10px 14px; color: var(--ink-3); }
+.table tbody td { padding: 11px 14px; }
+.table tbody tr:hover td { background: color-mix(in srgb, var(--teal) 4%, transparent); }
+.tableWrap { border-radius: 12px; }
+
+/* ---------- 2026-12-03: portfolio lists ---------- */
+.worklistBar { margin-bottom: 12px; }
+.worklistCount { font-size: var(--t-sm); font-weight: 500; }
+.select {
+  height: 36px; padding: 0 12px; border-radius: 10px; font-size: var(--t-sm);
+  box-shadow: 0 1px 2px rgba(8, 75, 101, 0.04);
+}
+.select:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 12%, transparent); }
+.wl_id { font-size: var(--t-xs); }
+.moverList { column-gap: 28px; }
+.moverRow { padding: 12px 8px; border-radius: 10px; border-bottom-color: var(--hairline); }
+.moverRow:hover { background: color-mix(in srgb, var(--teal) 5%, transparent); }
+.moverName { font-size: var(--t-md); }
+.moverMeta { font-size: var(--t-xs); margin-top: 2px; }
+.moverBarWrap { height: 6px; }
+.moverDelta { font-size: var(--t-sm); }
