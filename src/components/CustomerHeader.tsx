@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { CustomerHeader as Header, ValueSummary } from '@/lib/types';
 import { displayName, initials, kes, shortDate } from '@/lib/format';
 import { CountUp } from './CountUp';
+import { RememberRecent } from './RememberRecent';
 import s from './ui.module.css';
 import { TYPE } from '@/lib/type';
 
@@ -44,6 +45,7 @@ export function CustomerHeader({ header, value, asOf, lastTransaction, lastTxnLo
       </Link>
       <div className={s.headerTop}>
         <div className={s.identity}>
+          <RememberRecent id={String(header.cust_id)} name={displayName(String(id.name.value))} />
           <div className={s.avatar}>{initials(String(id.name.value))}</div>
           <div>
             <div className={s.custName}>{displayName(String(id.name.value))}</div>

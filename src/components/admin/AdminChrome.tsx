@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useAuth } from '@/lib/auth';
 import s from './adminChrome.module.css';
@@ -22,7 +21,7 @@ import s from './adminChrome.module.css';
 
 // --- page header ------------------------------------------------------------
 
-export function AdminHeader({ title, sub, actions, meta, back = true }: {
+export function AdminHeader({ title, sub, actions, meta }: {
   title: string;
   /** One line. If it needs two, it belongs in the page, not the header. */
   sub?: ReactNode;
@@ -30,20 +29,12 @@ export function AdminHeader({ title, sub, actions, meta, back = true }: {
   actions?: ReactNode;
   /** Small print under the actions (a "checked at" stamp, a live indicator). */
   meta?: ReactNode;
+  /** Unused since the sidebar carries the way back; kept for callers. */
   back?: boolean;
 }) {
   return (
     <header className={s.head}>
       <div className={s.headMain}>
-        <div className={s.eyebrow}>
-          {back && (
-            <>
-              <Link href="/" className={s.eyebrowLink}>Customer 360</Link>
-              <span className={s.eyebrowSep}>/</span>
-            </>
-          )}
-          <span>Operations</span>
-        </div>
         <h1 className={s.title}>{title}</h1>
         {sub && <p className={s.sub}>{sub}</p>}
       </div>
@@ -57,31 +48,14 @@ export function AdminHeader({ title, sub, actions, meta, back = true }: {
   );
 }
 
-// --- tabs across the Operations section -------------------------------------
-
-const SECTIONS = [
-  { href: '/admin/observability', label: 'Monitoring' },
-  { href: '/admin/audit', label: 'Audit trail' },
-  { href: '/admin/health', label: 'Data health' },
-  { href: '/admin/users', label: 'Users & access' },
-];
+// --- section nav ------------------------------------------------------------
 
 /**
- * One nav for the whole section. Each screen previously linked to one or two of the
- * others in prose ("· Monitoring →"), so which screens existed depended on which one
- * you happened to open.
+ * Kept so existing pages compile; the section nav is now the sidebar in OpsShell
+ * (src/app/admin/layout.tsx), which every Operations page sits inside.
  */
-export function AdminNav({ current }: { current: string }) {
-  return (
-    <nav className={s.nav} aria-label="Operations">
-      {SECTIONS.map((sec) => (
-        <Link key={sec.href} href={sec.href} className={s.navItem}
-              aria-current={sec.href === current ? 'page' : undefined}>
-          {sec.label}
-        </Link>
-      ))}
-    </nav>
-  );
+export function AdminNav(_props: { current: string }) {
+  return null;
 }
 
 // --- toolbar ----------------------------------------------------------------

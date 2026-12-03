@@ -1,131 +1,153 @@
-/* Operations section — one design system for Monitoring, Audit, Data health and
-   Users. Density first: the four screens previously spent 100–140px on a header
-   before the first number. This header is ~60px and carries its own controls. */
+/* Operations - one design system for Monitoring, Audit, Data health and Users.
+   2026-12-03 redesign: a sidebar console, calmer surfaces, larger type for the
+   numbers that matter, hairline tables with room to read. */
+
+/* ---------- shell: sidebar + content ---------- */
+.shell {
+  display: grid; grid-template-columns: 252px minmax(0, 1fr);
+  min-height: calc(100vh - 60px); max-width: 1880px; margin: 0 auto; width: 100%;
+}
+.shellMain { min-width: 0; }
+.shellMain > main { max-width: 1480px; }
+.rail {
+  position: sticky; top: 60px; align-self: start; height: calc(100vh - 60px);
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 28px 14px 20px 20px; border-right: 1px solid var(--hairline);
+}
+.railHead { display: flex; flex-direction: column; gap: 2px; padding: 0 10px 18px; }
+.railKicker { font-size: var(--t-2xs); font-weight: 600; color: var(--teal); }
+.railTitle { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; color: var(--ink-1); }
+.railNav { display: flex; flex-direction: column; gap: 2px; }
+.railItem {
+  display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 12px;
+  color: var(--ink-2); text-decoration: none; transition: background 0.12s, color 0.12s;
+}
+.railItem:hover { background: color-mix(in srgb, var(--ink-1) 5%, transparent); color: var(--ink-1); }
+.railItem[aria-current='page'] { background: var(--surface); color: var(--ink-1); box-shadow: var(--shadow-sm); }
+.railIcon {
+  width: 32px; height: 32px; flex: none; border-radius: 9px; display: grid; place-items: center;
+  color: var(--ink-3); background: color-mix(in srgb, var(--ink-1) 5%, transparent);
+  transition: color 0.12s, background 0.12s;
+}
+.railItem[aria-current='page'] .railIcon { color: #fff; background: linear-gradient(140deg, var(--teal), var(--navy)); }
+.railText { display: flex; flex-direction: column; min-width: 0; }
+.railLabel { font-size: var(--t-sm); font-weight: 600; }
+.railNote { font-size: var(--t-2xs); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.railBack {
+  margin-top: auto; display: inline-flex; align-items: center; gap: 8px; padding: 9px 10px;
+  font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); text-decoration: none; border-radius: 10px;
+}
+.railBack:hover { color: var(--teal); background: color-mix(in srgb, var(--teal) 7%, transparent); }
+
+@media (max-width: 960px) {
+  .shell { grid-template-columns: 1fr; }
+  .rail {
+    position: static; height: auto; flex-direction: row; align-items: center; gap: 8px;
+    padding: 12px 16px; border-right: none; border-bottom: 1px solid var(--hairline); overflow-x: auto;
+  }
+  .railHead, .railBack, .railNote { display: none; }
+  .railNav { flex-direction: row; gap: 4px; }
+  .railItem { padding: 6px 10px 6px 6px; white-space: nowrap; }
+  .railIcon { width: 28px; height: 28px; }
+}
 
 /* ---------- page header ---------- */
 .head {
   display: flex; align-items: flex-end; justify-content: space-between;
   gap: var(--s-5); flex-wrap: wrap;
-  padding: var(--s-5) 0 11px; margin-bottom: 0;
-  border-bottom: 1px solid var(--hairline);
+  padding: 4px 0 22px; margin-bottom: 4px;
 }
 .headMain { min-width: 0; }
-.eyebrow {
-  display: flex; align-items: center; gap: 6px;
-  font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0; text-transform: none;
-  color: var(--teal); margin-bottom: 5px;
-}
-.eyebrowLink { color: var(--ink-3); text-decoration: none; }
-.eyebrowLink:hover { color: var(--teal); }
-.eyebrowSep { color: var(--ink-3); opacity: 0.55; font-weight: 400; }
 .title {
-  font-family: var(--font-display); font-size: var(--t-xl); font-weight: 600;
-  letter-spacing: -0.015em; line-height: 1.15; margin: 0; color: var(--ink-1);
+  font-family: var(--font-display); font-size: 30px; font-weight: 700;
+  letter-spacing: -0.03em; line-height: 1.1; margin: 0; color: var(--ink-1);
 }
-.sub { font-size: var(--t-xs); line-height: 1.45; color: var(--ink-3); margin: 4px 0 0; max-width: 76ch; }
+.sub { font-size: var(--t-sm); line-height: 1.5; color: var(--ink-3); margin: 8px 0 0; max-width: 72ch; }
 .sub code {
   font-family: var(--font-num); background: var(--surface-2);
-  padding: 1px 5px; border-radius: var(--r-xs); font-size: var(--t-2xs);
+  padding: 1px 6px; border-radius: 6px; font-size: var(--t-xs); color: var(--ink-2);
 }
-.headSide { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.headSide { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .headActions { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; justify-content: flex-end; }
-.headMeta { font-size: var(--t-2xs); color: var(--ink-3); display: inline-flex; align-items: center; gap: 7px; }
+.headMeta { font-size: var(--t-xs); color: var(--ink-3); display: inline-flex; align-items: center; gap: 7px; }
 
-/* ---------- section nav ----------
-   The whole section, always. Previously each page mentioned one or two siblings in
-   prose, so which screens existed depended on where you happened to land. */
-.nav { display: flex; gap: var(--s-1); margin: 0 0 var(--s-4); border-bottom: 1px solid var(--hairline); }
-.navItem {
-  padding: 9px var(--s-3) 10px; font-size: var(--t-sm); font-weight: 600;
-  color: var(--ink-3); text-decoration: none;
-  border-bottom: 2px solid transparent; margin-bottom: -1px;
-  transition: color 140ms ease, border-color 140ms ease;
-}
-.navItem:hover { color: var(--ink-1); }
-.navItem[aria-current='page'] { color: var(--ink-1); border-bottom-color: var(--teal); }
+/* The old tab strip; the sidebar replaced it. */
+.nav { display: none; }
+.navItem { display: none; }
 
 /* ---------- toolbar ---------- */
 .toolbar {
   display: flex; align-items: center; gap: var(--s-2);
-  flex-wrap: wrap; margin-bottom: var(--s-3);
+  flex-wrap: wrap; margin-bottom: var(--s-4);
 }
 .toolbarSpacer { flex: 1; }
 
 /* ---------- segmented control ---------- */
 .segmented {
   display: inline-flex; background: var(--surface-2);
-  border-radius: var(--r-pill); padding: 2px;
+  border: 1px solid var(--hairline); border-radius: 11px; padding: 3px;
 }
 .segment {
   border: none; background: none; font-family: inherit; cursor: pointer;
   font-size: var(--t-xs); font-weight: 600; color: var(--ink-3);
-  padding: 5px 12px; border-radius: var(--r-pill);
+  padding: 6px 13px; border-radius: 8px;
   transition: color 120ms ease, background 120ms ease;
 }
 .segment:hover { color: var(--ink-1); }
-.segment[aria-selected='true'] {
-  background: var(--surface); color: var(--ink-1); box-shadow: var(--shadow-sm);
-}
+.segment[aria-selected='true'] { background: var(--surface); color: var(--ink-1); box-shadow: var(--shadow-sm); }
 
-/* ---------- section label ----------
-   A rule-label instead of wrapping every block in its own card. Cards inside cards
-   is where the padding was going. */
+/* ---------- section label ---------- */
 .sectionLabel {
   display: flex; align-items: baseline; gap: var(--s-3);
-  font-size: var(--t-3xs); font-weight: 700; letter-spacing: 0; text-transform: none;
-  color: var(--ink-3); margin: var(--s-4) 0 var(--s-2);
+  font-size: var(--t-sm); font-weight: 650; letter-spacing: -0.005em;
+  color: var(--ink-1); margin: 28px 0 12px;
 }
-.sectionLabel::after {
-  content: ''; flex: 1; height: 1px; background: var(--hairline);
-}
-.sectionAside { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--ink-3); order: 3; }
+.sectionAside { font-size: var(--t-xs); font-weight: 500; color: var(--ink-3); }
 
 /* ---------- panel ---------- */
 .panel {
   background: var(--surface); border: 1px solid var(--hairline);
-  border-radius: var(--r-lg); box-shadow: var(--shadow-sm);
+  border-radius: 16px; box-shadow: 0 1px 2px rgba(8, 75, 101, 0.04);
   display: flex; flex-direction: column; min-width: 0; overflow: hidden;
 }
 .panelHead {
   display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
-  padding: 10px var(--s-4) 9px; border-bottom: 1px solid var(--hairline);
+  padding: 14px 18px 12px; border-bottom: 1px solid var(--hairline);
 }
-.panelTitleWrap { display: flex; align-items: baseline; gap: var(--s-2); min-width: 0; }
-.panelTitle { font-size: var(--t-sm); font-weight: 600; color: var(--ink-1); letter-spacing: -0.005em; }
-.panelNote { font-size: var(--t-2xs); color: var(--ink-3); }
-.panelBody { padding: var(--s-3) var(--s-4); flex: 1; min-width: 0; }
+.panelTitleWrap { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.panelTitle { font-size: var(--t-md); font-weight: 650; color: var(--ink-1); letter-spacing: -0.01em; }
+.panelNote { font-size: var(--t-xs); color: var(--ink-3); }
+.panelBody { padding: 16px 18px; flex: 1; min-width: 0; }
 .panelBodyFlush { flex: 1; min-width: 0; }
 
 /* ---------- empty state ---------- */
 .empty {
-  display: flex; flex-direction: column; gap: 5px; align-items: center; text-align: center;
-  padding: 30px var(--s-5); color: var(--ink-3); font-size: var(--t-xs); line-height: 1.55;
+  display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center;
+  padding: 40px var(--s-5); color: var(--ink-3); font-size: var(--t-sm); line-height: 1.55;
 }
-.empty b { color: var(--ink-1); font-size: var(--t-sm); font-weight: 600; }
+.empty b { color: var(--ink-1); font-size: var(--t-md); font-weight: 600; }
 .empty span { max-width: 56ch; }
 
 /* ---------- access refusal ---------- */
 .denied {
   background: var(--surface); border: 1px solid var(--hairline);
-  border-radius: var(--r-lg); padding: var(--s-7); margin-top: var(--s-6);
+  border-radius: 16px; padding: var(--s-7); margin-top: var(--s-6);
 }
-.denied h2 { font-family: var(--font-display); font-size: var(--t-num-md); font-weight: 600; margin: 0 0 6px; }
+.denied h2 { font-family: var(--font-display); font-size: var(--t-num-md); font-weight: 650; margin: 0 0 6px; }
 .denied p { font-size: var(--t-sm); color: var(--ink-3); margin: 0; max-width: 60ch; }
 
-/* ---------- shared dense table ----------
-   One table treatment for the whole section. Rows are 30px, not 44px: these screens
-   are read by scanning for the row that is wrong, and generous padding means fewer
-   rows on screen and more scrolling to find it. */
-.table { width: 100%; border-collapse: collapse; font-size: var(--t-xs); }
+/* ---------- shared table ----------
+   Hairline rows, a quiet header and enough height to scan comfortably. */
+.table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
 .table thead th {
   position: sticky; top: 0; z-index: 1;
-  background: var(--surface-2); color: var(--ink-3);
-  font-size: var(--t-micro); font-weight: 700; letter-spacing: 0; text-transform: none;
-  text-align: left; padding: 7px var(--s-4); white-space: nowrap;
+  background: var(--surface); color: var(--ink-3);
+  font-size: var(--t-xs); font-weight: 600; letter-spacing: 0; text-transform: none;
+  text-align: left; padding: 10px 18px; white-space: nowrap;
   border-bottom: 1px solid var(--hairline);
 }
 .table tbody td {
-  padding: 6px var(--s-4); border-bottom: 1px solid var(--hairline);
+  padding: 10px 18px; border-bottom: 1px solid var(--hairline);
   vertical-align: middle; white-space: nowrap; color: var(--ink-2);
 }
 .table tbody tr:last-child td { border-bottom: none; }

@@ -81,3 +81,26 @@
    are sized to be read, with the legend statistics under each. */
 .chartsGrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin-bottom: var(--s-3); }
 @media (max-width: 1000px) { .chartsGrid { grid-template-columns: 1fr; } }
+
+/* ---------- 2026-12-03 redesign ----------
+   Separate tiles with air between them; the lead tile carries the brand gradient. */
+.statusStrip {
+  gap: 12px; background: none; border: none; box-shadow: none; overflow: visible; margin-bottom: 8px;
+}
+.tile {
+  margin: 0; padding: 18px 20px 16px; gap: 6px;
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(8, 75, 101, 0.04);
+}
+.tileLead {
+  border-color: transparent; color: #fff;
+  background: linear-gradient(140deg, var(--navy), color-mix(in srgb, var(--teal) 85%, var(--navy)));
+}
+.tileLead .microlabel, .tileLead .tileSub { color: rgba(255, 255, 255, 0.78); }
+.tileLead .tileVal, .tileLead .tileVal[data-tone] { color: #fff; }
+.tile .microlabel { font-size: var(--t-xs); font-weight: 500; }
+.tileVal { font-size: 28px; letter-spacing: -0.025em; }
+.tileValLead { font-size: 34px; }
+.tileSub { font-size: var(--t-xs); }
+.statusPill { border-radius: 6px; padding: 3px 7px; }
+.method { font-size: var(--t-2xs); }
