@@ -180,3 +180,26 @@
 .roleChip { font-size: var(--t-xs); padding: 3px 9px; }
 .tierBadge { font-size: var(--t-xs); font-weight: 600; }
 .ghostBtn { border-radius: 8px; padding: 6px 11px; }
+
+/* ---------- 2026-12-03: create-user sheet and role cards ----------
+   The slide-over floats as a rounded sheet over a blurred page. */
+.overlay { background: rgba(6, 26, 34, 0.32); backdrop-filter: blur(3px); }
+.panel {
+  top: 12px; right: 12px; bottom: 12px; width: min(460px, calc(100vw - 24px));
+  border: 1px solid var(--hairline); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(6, 26, 34, 0.45);
+}
+.panelHead { padding: 20px 22px; }
+.panelIcon { width: 38px; height: 38px; border-radius: 11px; }
+.panelFoot { padding: 16px 22px; background: color-mix(in srgb, var(--surface-2) 50%, var(--surface)); }
+.closeBtn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; }
+.field { margin-bottom: 16px; }
+.input, .select { height: 42px; padding: 0 13px; border-radius: 10px; font-size: var(--t-sm); }
+.input:focus, .select:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 12%, transparent); }
+.hint { font-size: var(--t-xs); }
+.roleCards { gap: 10px; }
+.roleCard { border-width: 1px; border-radius: 12px; padding: 13px 15px; }
+.roleCardOn { box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 12%, transparent); }
+.roleCardName { font-family: var(--font-sans); font-size: var(--t-md); font-weight: 650; }
+.roleOpt { padding: 7px 13px; }
+.cancelBtn { height: 38px; padding: 0 16px; border-radius: 10px; font-size: var(--t-sm); }

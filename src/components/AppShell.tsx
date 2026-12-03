@@ -6,7 +6,7 @@
 // job (it 401/403s), this just keeps the UI honest about what's reachable.
 
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { asset } from '@/lib/asset';
 import { TopBar } from './TopBar';
@@ -40,13 +40,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 }
 
 function BootSplash() {
+  // After a few seconds, say what is happening. A logo that just pulses for a
+  // minute (as when the warehouse is congested) reads as a broken app.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setSlow(true), 6000);
+    return () => clearTimeout(t);
+  }, []);
   return (
     <div className={s.bootSplash} aria-busy="true">
       <div className={s.bootMark}>
         {/* eslint-disable-next-line @next/next/no-img-element -- a 26px static mark under the base path; next/image adds nothing here */}
         <img src={asset('/hfcb-mark.png')} alt="" width={26} height={25} />
       </div>
+      <div className={s.bootName}>Customer 360</div>
       <div className={s.bootPulse} />
+      <div className={`${s.bootNote} ${slow ? s.bootNoteOn : ''}`} role="status">
+        {slow ? 'Still connecting. The server is responding slowly right now; this can take up to a minute.' : ' '}
+      </div>
     </div>
   );
 }

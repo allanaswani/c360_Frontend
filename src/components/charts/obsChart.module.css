@@ -46,3 +46,9 @@
   font-family: var(--font-num); color: var(--ink-1);
   font-variant-numeric: tabular-nums lining-nums;
 }
+
+/* 2026-12-03: legend statistics at reading size. */
+.legend { font-size: var(--t-sm); margin-top: 10px; }
+.legend th { font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); }
+.legendVal { font-variant-numeric: tabular-nums; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; }

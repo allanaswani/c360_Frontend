@@ -1069,3 +1069,41 @@
 .moverMeta { font-size: var(--t-xs); margin-top: 2px; }
 .moverBarWrap { height: 6px; }
 .moverDelta { font-size: var(--t-sm); }
+
+/* ---------- 2026-12-03: boot, empty, error and loading states ---------- */
+.bootSplash { gap: 14px; }
+.bootMark { width: 52px; height: 51px; border-radius: 14px; box-shadow: 0 10px 30px -10px rgba(8, 75, 101, 0.35); }
+.bootName { font-size: var(--t-md); font-weight: 650; letter-spacing: -0.015em; color: var(--ink-1); }
+.bootPulse { width: 140px; }
+.bootNote {
+  min-height: 20px; max-width: 360px; text-align: center; font-size: var(--t-sm); line-height: 1.5;
+  color: var(--ink-3); opacity: 0; transition: opacity 0.4s ease;
+}
+.bootNoteOn { opacity: 1; }
+
+/* Empty / error / unavailable: the icon sits in a soft tile, the text reads at
+   body size, and the retry is a real button. */
+.empty { padding: 32px 24px; gap: 8px; min-height: 120px; }
+.empty > svg {
+  box-sizing: content-box; padding: 11px; border-radius: 14px; opacity: 1;
+  background: color-mix(in srgb, var(--ink-1) 5%, transparent);
+}
+.emptyTitle { font-size: var(--t-md); color: var(--ink-1); margin-top: 4px; }
+.emptyText { font-size: var(--t-sm); line-height: 1.55; max-width: 420px; color: var(--ink-3); }
+.retryBtn {
+  height: 36px; padding: 0 14px; margin-top: 8px; border-radius: 10px; font-size: var(--t-sm);
+  background: var(--surface); border: 1px solid var(--hairline-strong); color: var(--ink-1);
+  box-shadow: 0 1px 2px rgba(8, 75, 101, 0.05);
+}
+.retryBtn:hover { background: var(--surface); border-color: var(--teal); color: var(--teal); }
+
+/* Skeletons shimmer instead of blinking. */
+.skeleton {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--surface-2) 80%, var(--surface)) 0%,
+    color-mix(in srgb, var(--surface-2) 40%, var(--surface)) 50%,
+    color-mix(in srgb, var(--surface-2) 80%, var(--surface)) 100%);
+  background-size: 200% 100%; animation: skShimmer 1.4s ease-in-out infinite;
+}
+@keyframes skShimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }

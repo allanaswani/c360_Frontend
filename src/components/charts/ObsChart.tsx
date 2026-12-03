@@ -79,13 +79,13 @@ export function ObsChart({
               ))}
             </defs>
           )}
-          <CartesianGrid vertical={false} stroke="var(--hairline)" strokeDasharray="2 4" />
+          <CartesianGrid vertical={false} stroke="var(--hairline)" />
           <XAxis dataKey={xKey} tickFormatter={timeFmt} tickLine={false} axisLine={false}
-                 minTickGap={54} dy={6} tick={{ fontSize: TYPE.xxxs, fill: 'var(--ink-3)' }} />
+                 minTickGap={54} dy={6} tick={{ fontSize: TYPE.xxs, fill: 'var(--ink-3)' }} />
           <YAxis tickLine={false} axisLine={false} width={44} allowDecimals={false}
                  domain={[0, ceiling]}
                  tickFormatter={(v) => `${compact(Number(v))}${unit}`}
-                 tick={{ fontSize: TYPE.xxxs, fill: 'var(--ink-3)' }} />
+                 tick={{ fontSize: TYPE.xxs, fill: 'var(--ink-3)' }} />
           <Tooltip cursor={{ stroke: 'var(--hairline-strong)', strokeWidth: 1 }}
                    content={<ObsTip series={series} unit={unit} />} />
           {series.filter((ser) => ser.threshold != null && ser.threshold <= ceiling).map((ser) => (
@@ -97,11 +97,11 @@ export function ObsChart({
             />
           ))}
           {series.map((ser) => area ? (
-            <Area key={ser.key} type="linear" dataKey={ser.key} stroke={ser.color} strokeWidth={1.8}
+            <Area key={ser.key} type="linear" dataKey={ser.key} stroke={ser.color} strokeWidth={2}
                   fill={`url(#obsg-${ser.key})`} isAnimationActive={false} dot={false}
                   connectNulls={false} />
           ) : (
-            <Line key={ser.key} type="linear" dataKey={ser.key} stroke={ser.color} strokeWidth={1.8}
+            <Line key={ser.key} type="linear" dataKey={ser.key} stroke={ser.color} strokeWidth={2}
                   dot={false} isAnimationActive={false} connectNulls={false} />
           ))}
         </Chart>
