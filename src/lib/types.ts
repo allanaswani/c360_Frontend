@@ -878,6 +878,20 @@ export interface BookAlerts {
   cache?: { cached: boolean; age_seconds: number };
 }
 
+// ---- Upcoming birthdays (/birthdays/) - backend c360/birthdays.py ----
+export interface BookBirthday {
+  kind: 'customer' | 'family'; cust_id: string; name: string | null; segment: string | null; branch: string | null;
+  date: string; days_left: number; turns: number; date_of_birth: string;
+  relative_id: string | null; relative_name: string | null; relationship: string | null;
+  title: string; rm_code: string | null; rm_name: string | null;
+}
+export interface BookBirthdays {
+  available: boolean; detail?: string; today?: string; window_days?: number; days?: number;
+  items?: BookBirthday[]; total?: number; customers?: number; family?: number;
+  whole_book?: boolean; truncated?: boolean;
+  cache?: { cached: boolean; age_seconds: number };
+}
+
 // ---- Ask C360 (/customers/:id/ask/) - backend c360/assistant.py ----
 export interface AskAnswer { enabled: boolean; answer?: string; error?: string | { status: number; detail: string }; model?: string; as_of?: string; truncated?: boolean }
 

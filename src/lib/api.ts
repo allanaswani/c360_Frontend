@@ -8,6 +8,7 @@ import type {
   AskAnswer,
   AuditPage,
   BookAlerts,
+  BookBirthdays,
   ChangePage,
   CustomerDetail,
   CustomerOverview,
@@ -606,6 +607,7 @@ export const api = {
     request<Statement>(`/customers/${id}/statement/?from=${from}&to=${to}&limit=2000`),
   maturities: (days = 30) => request<Maturities>(`/portfolio/maturities/?days=${days}`),
   alerts: () => request<BookAlerts>('/alerts/'),
+  birthdays: (days = 14) => request<BookBirthdays>(`/birthdays/?days=${days}`),
   askStatus: (id: string) => request<{ enabled: boolean }>(`/customers/${id}/ask/`),
   ask: (id: string, question: string) =>
     request<AskAnswer>(`/customers/${id}/ask/`, { method: 'POST', body: { question } }),
